@@ -302,6 +302,10 @@ test("all packages declare Node 20+ and exact internal release versions", async 
   const version = packages[0].version;
   assert.equal(version, rootPackage.version);
   assert.match(version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
-  for (const pkg of packages) assert.ok(Number(pkg.engines.node.match(/\d+/)[0]) >= 20, `${pkg.name} Node engine`);
+  for (const pkg of packages) {
+    assert.ok(Number(pkg.engines.node.match(/\d+/)[0]) >= 20, `${pkg.name} Node engine`);
+    assert.equal(pkg.publishConfig?.access, "public", `${pkg.name} public access`);
+    assert.equal(pkg.publishConfig?.tag, "latest", `${pkg.name} official npm dist-tag`);
+  }
   for (const pkg of packages) for (const [name, v] of Object.entries(pkg.dependencies ?? {})) if (name.startsWith("@technomanceer/")) assert.equal(v, version, `${pkg.name} -> ${name}`);
 });

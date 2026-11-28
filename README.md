@@ -2,7 +2,7 @@
 
 Crie vídeos, stories, carrosséis e páginas com um agente de IA, usando instruções em linguagem natural. O Motion Studio instala no seu projeto as ferramentas locais e as Skills que ajudam o agente a planejar, produzir e revisar o material.
 
-**Versão preparada:** `1.0.0-beta.1`. Ela ainda não foi publicada. O comando de instalação abaixo estará disponível depois da autorização de publicação.
+**Versão:** `1.0.0-beta.1`.
 
 ## Veja exemplos
 
@@ -35,12 +35,12 @@ No Windows, use o WSL 2 com Ubuntu. A execução nativa do Windows não está ho
 Abra o terminal na pasta do projeto e rode:
 
 ```bash
-npx @technomanceer/motion-studio@beta init --with-package-json
+npx @technomanceer/motion-studio init
 ```
 
-Se a pasta já tiver um `package.json`, retire `--with-package-json`. O instalador adiciona o Motion Studio ao projeto, instala as Skills públicas e configura os locais de descoberta dos agentes sem sobrescrever arquivos existentes. A instalação beta fica local ao projeto, não global.
+Se a pasta ainda não tiver um `package.json`, o instalador cria um. Em projetos existentes, preserva as configurações e adiciona as dependências do Motion Studio. Também instala as Skills públicas no projeto; não é preciso selecioná-las manualmente.
 
-Depois da instalação, confira os requisitos do computador:
+O diagnóstico é opcional. Para conferir os requisitos do computador:
 
 ```bash
 npx motion doctor
@@ -57,8 +57,6 @@ Em algumas distribuições Linux, o navegador também precisa de bibliotecas do 
 ```bash
 npx --no-install playwright-core install --with-deps chromium
 ```
-
-O instalador beta ainda não está publicado no npm; antes da publicação, esse comando não poderá baixar a beta. O mantenedor pode validar o mesmo fluxo localmente pelos tarballs gerados pelo release gate.
 
 Mais detalhes: [guia de instalação](docs/INSTALLATION.md).
 
@@ -100,7 +98,7 @@ O MCP local é opcional para o fluxo básico pela CLI. Para configurá-lo, veja 
 - QA técnica não substitui a revisão visual humana. Na campanha Herbário de Névoa, o QA de mídia passou, mas algumas heurísticas de repetição visual emitiram `WARN`.
 - O Doop é opcional e possui limitações de tokens globais, biblioteca/expansão de componentes, upload de fontes e CAS atômico. A integração não promete vídeo editável como timeline nativa.
 - Node.js, Python 3, FFmpeg e Chromium precisam estar disponíveis localmente. A configuração de componentes de sistema pode pedir senha de administrador.
-- A beta ainda não foi publicada e o projeto não instala nem configura um agente de IA por você.
+- O instalador prepara o projeto e as Skills, mas não instala nem autentica o agente de IA. A configuração de MCP do cliente, quando necessária, é documentada separadamente.
 
 ## Mais informações
 

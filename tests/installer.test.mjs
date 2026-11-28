@@ -30,15 +30,15 @@ async function quiet(fn) {
 }
 const run = (dir, opts = {}) => quiet(() => runBootstrap({ ...base, cwd: dir, ...opts }));
 
-test("empty directory → standalone: 17 public skills, no package.json/node_modules created", async () => {
+test("empty directory → creates package.json and installs public Skills in skip-install test mode", async () => {
   const dir = await tmp();
   try {
     const r = await run(dir);
     assert.equal(r.ok, true, JSON.stringify(r.error));
-    assert.equal(r.mode, "standalone");
+    assert.equal(r.mode, "project-no-deps");
     assert.equal(PUBLIC.length, 17);
     assert.deepEqual((await readdir(path.join(dir, ".agents", "skills"))).sort(), PUBLIC);
-    assert.ok(!(await exists(path.join(dir, "package.json"))));
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "package.json"), "utf8")), { private: true });
     assert.ok(!(await exists(path.join(dir, "node_modules"))));
     assert.ok(await exists(path.join(dir, "motion.config.json")));
     const m = await readManifest(dir);
@@ -65,14 +65,16 @@ test("never ships the non-redistributable skills", async () => {
   }
 });
 
-test("existing Node repo: package.json untouched in skip-install mode; rerun is idempotent", async () => {
+test("existing Node repo: package.json and settings preserved in skip-install mode; rerun is idempotent", async () => {
   const dir = await tmp();
   try {
     const pkg = JSON.stringify({ name: "consumer", version: "1.0.0" }, null, 2) + "\n";
     await writeFile(path.join(dir, "package.json"), pkg);
+    await writeFile(path.join(dir, "vite.config.js"), "export default { test: { environment: 'node' } };\n");
     const a = await run(dir);
     assert.equal(a.ok, true);
     assert.equal(await readFile(path.join(dir, "package.json"), "utf8"), pkg);
+    assert.equal(await readFile(path.join(dir, "vite.config.js"), "utf8"), "export default { test: { environment: 'node' } };\n");
     const before = await treeHash(path.join(dir, ".agents", "skills"));
     const cfgBefore = await readFile(path.join(dir, "motion.config.json"), "utf8");
     const b = await run(dir);
@@ -268,7 +270,6 @@ test("recursion and self-install guards", async () => {
 test("network failure: exit 2, nothing half-installed, rerun recovers", async () => {
   const dir = await tmp();
   try {
-    await writeFile(path.join(dir, "package.json"), JSON.stringify({ name: "consumer" }));
     const env = { npm_config_registry: "http://127.0.0.1:9", npm_config_fetch_retries: "0", npm_config_fetch_retry_mintimeout: "1", npm_config_fetch_retry_maxtimeout: "1", npm_config_cache: path.join(dir, ".npm-cache") };
     const saved = Object.fromEntries(Object.keys(env).map((k) => [k, process.env[k]]));
     Object.assign(process.env, env);
@@ -281,6 +282,7 @@ test("network failure: exit 2, nothing half-installed, rerun recovers", async ()
     assert.equal(r.ok, false);
     assert.equal(r.exitCode, 2);
     assert.equal(r.error.code, "NETWORK");
+    assert.deepEqual(JSON.parse(await readFile(path.join(dir, "package.json"), "utf8")), { private: true }, "empty project gets a package manifest before dependency install");
     assert.ok(!(await exists(path.join(dir, ".agents"))), "no skills before deps succeed");
     assert.ok(!(await exists(path.join(dir, "motion.config.json"))));
     assert.equal((await readManifest(dir)).status, "in-progress");

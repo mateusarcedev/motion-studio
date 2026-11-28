@@ -15,18 +15,16 @@ SemVer: correção → patch; funcionalidade aditiva → minor; quebra de contra
 Autenticação: `npm whoami` → `technomanceer` (pode exigir `--otp`). Publica os **tarballs auditados**, na tag `next` primeiro, para a tag `latest` continuar na versão anterior até a homologação pública:
 ```bash
 cd dist/packages && sha256sum -c SHA256SUMS-<v>.txt
-npm publish ./technomanceer-motion-core-<v>.tgz          --access public --tag next
-npm publish ./technomanceer-motion-studio-skills-<v>.tgz --access public --tag next
-npm publish ./technomanceer-motion-cli-<v>.tgz           --access public --tag next
-npm publish ./technomanceer-motion-studio-<v>.tgz        --access public --tag next
+npm publish ./technomanceer-motion-core-<v>.tgz          --access public --tag latest
+npm publish ./technomanceer-motion-studio-skills-<v>.tgz --access public --tag latest
+npm publish ./technomanceer-motion-cli-<v>.tgz           --access public --tag latest
+npm publish ./technomanceer-motion-studio-<v>.tgz        --access public --tag latest
 ```
 Verificação do que está no registro: `npm view @technomanceer/<pkg>@<v> dist.integrity dist.tarball dependencies` e comparar `dist.integrity`/arquivos com os tarballs locais (`npm pack @technomanceer/<pkg>@<v>` + `sha256sum`).
 
-## 4. Homologação pública e promoção
-Instale **somente** pelos pacotes públicos (`npx @technomanceer/motion-studio@next init`) em uma pasta nova, rode a produção de teste e, aprovada, promova:
-```bash
-for p in motion-core motion-studio-skills motion-cli motion-studio; do npm dist-tag add @technomanceer/$p@<v> latest; done
-```
+## 4. Homologação pública
+Depois que os quatro pacotes estiverem publicados, instale em pastas vazia e existente exclusivamente pelo comando oficial `npx @technomanceer/motion-studio init`. Confira a versão e confirme que `latest` aponta para a versão publicada; não é necessária uma etapa separada de promoção.
+
 Rollback: `npm dist-tag add @technomanceer/<pkg>@<versão-anterior> latest` (nunca `npm unpublish` de versão já consumida).
 
 ## 5. Proveniência

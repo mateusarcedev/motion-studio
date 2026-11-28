@@ -62,3 +62,26 @@ Um diretório temporário limpo recebeu os quatro tarballs candidatos, executou 
 O commit dos pacotes e da preparação (`b4f0e50aff99faa89c000b1fde0629e931e91dba`) passou no [GitHub Actions run 46200280653](https://github.com/mateusarcedev/motion-studio/actions/runs/46200280653): testes Node 20, 22 e 24, testes Python independentes, Skills/catálogo e determinismo concluíram com sucesso. O job de release manual foi ignorado, sem publicação.
 
 A validação local de Node 20/22 não foi possível porque esses runtimes não estão instalados neste host; a matriz remota cobre ambos. O run verde não fecha os incidentes históricos de determinismo/paridade, que continuam abertos e instrumentados.
+
+## Revalidação do instalador e distribuição — 2026-11-28
+
+Esta execução foi feita após alterar a instalação padrão para `npx @technomanceer/motion-studio init`. Ela atualiza os estados do gate e os hashes dos tarballs abaixo; as evidências históricas acima foram preservadas.
+
+- R1: **PASS** — os quatro pacotes usam a versão `1.0.0-beta.1`, dependências internas exatas e `publishConfig.tag: latest`.
+- R2: **PASS** — suíte JavaScript completa, 384 aprovados, 0 falhas, 0 ignorados.
+- R3–R14: **PASS** — Skills, conteúdo de pacotes, instalação limpa por tarballs, binários, doctor, assets, SVG, render estático e vídeo/áudio. QA de mídia/quadro emitiu os `WARN` heurísticos já descritos, sem falhas obrigatórias.
+- R15: **NOT_TESTED localmente para Node 20/22**; Node 24.16.0 aprovou 152 testes do gate. A matriz remota após este commit ainda será necessária.
+- R16: **PASS** — sessão npm autenticada; identidade omitida no relatório.
+- R17: **PASS** — os quatro nomes/versões ainda estavam livres no registro nesta execução pré-publicação.
+- Veredito do release gate: **NOT_TESTED** devido apenas à ausência local de Node 20/22. Nada foi publicado por esta execução.
+
+Hashes SHA-256 dos tarballs auditados nesta revalidação:
+
+```text
+f1716628ff824e8c6e4f28db6a9837f76c9200fd6f403e5422ed23ed551f712d  technomanceer-motion-cli-1.0.0-beta.1.tgz
+a1e098d1d38683d7f88a821dfc4407993379e7125fbda129f7f458474167a285  technomanceer-motion-core-1.0.0-beta.1.tgz
+a85f2f9fea37c46444893852bf40584b2a81b9949a70f0098b55ca7c2b4e449f  technomanceer-motion-studio-1.0.0-beta.1.tgz
+d4aa67f1335520ce18dcc7a8ad728c76c15308c12d26f413e3a0c47dcd3f410e  technomanceer-motion-studio-skills-1.0.0-beta.1.tgz
+```
+
+O novo fluxo cria um `package.json` mínimo apenas quando não existe e instala CLI/Core/Skills no projeto. O teste de instalação público em pasta vazia e em projeto existente será registrado após a publicação e validação direta pelo npm.

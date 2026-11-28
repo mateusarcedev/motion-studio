@@ -6,36 +6,23 @@ Aprenda a instalar o MOTION Studio e produzir seu primeiro vídeo determinístic
 
 ## Passo 1: Inicialize seu Projeto
 
-Dentro da pasta do seu projeto existente (ou de um novo projeto):
+Dentro da pasta do seu projeto existente (ou de uma pasta vazia):
 
 ```bash
-# 1. Instale o MOTION
-npm install -D @technomanceer/motion-cli @technomanceer/motion-core
-
-# Optional: add the curated public Skills catalog
-npm install @technomanceer/motion-studio-skills
-
-# 2. Inicialize a marca
-npx motion init --brand="Aurora"
+npx @technomanceer/motion-studio init
 ```
 
-Saída esperada:
-```
-🚀 Inicializando MOTION Studio para a marca: "Aurora"...
-✅ Configuração criada: motion.config.json
-✅ Tokens de marca criados: motion/brand/tokens.json
-✅ Skills autorizadas configuradas em .agents/skills (quando o catálogo opcional está instalado)
-```
+O instalador cria um `package.json` quando necessário, instala os pacotes do Motion e as Skills e preserva as configurações que já existirem.
 
 ---
 
-## Passo 2: Verifique os Motores
+## Opcional: Verifique os Motores
 
 ```bash
 npx motion doctor
 ```
 
-Confira se todos os componentes obrigatórios exibem `✅ PASS`.
+Se o render não iniciar, rode o diagnóstico e confira os componentes que exibem `✅ PASS`.
 
 ---
 

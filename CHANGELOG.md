@@ -2,18 +2,21 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
-## [1.0.0-beta.1] — preparada para publicação, ainda não publicada
+## [1.0.0-beta.1] — candidata beta
 
-Primeira beta preparada para distribuição pública pela tag npm `beta`; não substitui a tag `latest` (atualmente `1.1.1`). Os quatro pacotes compartilham versão exata e foram preparados para instalação local por um único comando.
+Primeira beta preparada para distribuição pública pela dist-tag npm `latest`. Os quatro pacotes compartilham versão exata e são instalados pelo comando oficial `npx @technomanceer/motion-studio init`.
 
 - **Experiência de início:** instalador público instala CLI, Core e Skills no projeto; inclui guia para iniciantes, diagnóstico de pré-requisitos e exemplo de prompt em linguagem natural.
 - **Criação:** vídeos verticais e institucionais, motion design, stories, carrosséis, páginas e edição audiovisual; resultados M25 e folhas de contato estão ligados no README.
 - **Agentes:** o pacote instala Skills para diretórios reconhecidos de agentes; o Motion MCP permanece local por `stdio` e requer configuração opcional do cliente. Nenhuma integração de agente não testada é declarada como homologada.
 - **Integração de design:** Design Bridge local e coordenação opcional com o MCP oficial do Doop. O Doop não é requisito para produzir vídeos.
-- **Distribuição:** tarballs dos quatro pacotes, hashes, análise de conteúdo e instalação em consumidor limpo são executados pelo release gate. Nenhum pacote foi publicado por esta preparação.
+- **Distribuição:** tarballs dos quatro pacotes, hashes, análise de conteúdo e instalação em consumidor limpo são verificados pelo release gate. A publicação e a validação direta pelo npm são registradas no relatório de release.
 - **Limitações:** Node.js 20+, Python 3, FFmpeg e Chromium são requisitos locais; a instalação de componentes do sistema pode requerer ação do usuário. Windows nativo não foi homologado (use WSL 2). Incidentes intermitentes de paridade CLI × MCP e determinismo permanecem abertos, sem causa raiz identificada; QA visual requer revisão humana; limites externos Doop estão documentados.
 
-Procedimento de publicação: primeiro `motion-core` e `motion-studio-skills`, depois `motion-cli`, por fim `motion-studio`, todos com `--access public --tag beta`. O gate é `npm run test:release`; consulte `docs/releases/1.0.0-beta.1.md`. Não publicar sem autorização do mantenedor.
+Procedimento de publicação: primeiro `motion-core` e `motion-studio-skills`, depois `motion-cli`, por fim `motion-studio`, todos com `--access public --tag latest`. O gate é `npm run test:release`; consulte `docs/releases/1.0.0-beta.1.md`.
+
+### Alterado
+- O comando oficial de instalação é `npx @technomanceer/motion-studio init`; o instalador cria `package.json` somente quando necessário, instala os pacotes locais e configura as Skills sem sobrescrever arquivos do projeto.
 
 ## [Unreleased] — Missão 21: Smart Reel Editor & Voice Studio (não publicada)
 

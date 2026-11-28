@@ -119,7 +119,7 @@ function logger(quiet) {
  * @param {object} o
  *  cwd, brand, profile (default "all"), agents ("claude,codex"), force, strict, json,
  *  skipInstall (use files from the running package, no dependency install),
- *  withPackageJson (create a minimal package.json when none exists),
+ *  package.json is created when absent; existing project metadata is preserved,
  *  skillsDir (project-relative Skills folder, no agent links) / noSkills,
  *  skipDoctor, catalogLoader, doctor (injectable)
  */
@@ -162,21 +162,17 @@ export async function runBootstrap(o = {}) {
     if (skillsDir === null) step("Catálogo de Skills", "skip", "--no-skills");
     else step("Catálogo de Skills verificado", "ok", `${catalog.selected.length} Skills públicas (sha256 conferido)`);
 
-    // 2. Mode / package manager
+    // 2. Project / package manager. A normal init always creates a minimal package manifest
+    // when needed so the CLI, Core and Skills can be installed locally in the project.
     let mode = "project";
     if (!pkgJson) {
-      if (o.withPackageJson || o["with-package-json"]) {
-        await writeJsonAtomic(pkgPath, { private: true });
-        pkgJson = { private: true };
-        step("package.json criado", "ok", "mínimo, por --with-package-json");
-      } else if (o.skipInstall || o["skip-install"]) {
-        mode = "standalone";
-      } else {
-        mode = "standalone";
-        warn("Sem package.json: modo standalone — somente Skills e configuração (nenhum package.json ou node_modules é criado). Para instalar também CLI e Core, rode com --with-package-json.");
-      }
+      pkgJson = { private: true };
+      await writeJsonAtomic(pkgPath, pkgJson);
+      step("package.json criado", "ok", "projeto novo; as dependências serão adicionadas automaticamente");
+    } else {
+      step("package.json existente", "ok", "preservado; dependências Motion serão adicionadas sem substituir suas configurações");
     }
-    if (o.skipInstall || o["skip-install"]) mode = pkgJson ? "project-no-deps" : "standalone";
+    if (o.skipInstall || o["skip-install"]) mode = "project-no-deps";
     report.mode = mode;
 
     const pm = await detectPackageManager(cwd, pkgJson);
@@ -212,7 +208,7 @@ export async function runBootstrap(o = {}) {
         step("Dependências locais", "ok", Object.entries(after).map(([n, v]) => `${n.split("/")[1]}@${v}`).join(", "));
       }
     } else {
-      step("Dependências locais", "skip", mode === "standalone" ? "modo standalone (sem package.json)" : "--skip-install");
+      step("Dependências locais", "skip", "instalação de dependências desativada por --skip-install");
     }
 
     // 5. Agents + Skills
@@ -292,7 +288,8 @@ function printSummary(r, log, conflicts) {
   if (r.skillsDir === DEFAULT_SKILLS_DIR) log("             Gemini CLI e GitHub Copilot: caminhos conforme a documentação oficial, não testados.");
   if (r.skillsDir && r.skillsDir !== DEFAULT_SKILLS_DIR) log(`Descoberta:  aponte seu agente para ${r.skillsDir} (nenhuma pasta de agente foi alterada).`);
   if (conflicts) log(`Conflitos:   ${conflicts} preservado(s)`);
-  log(r.enginesOk === false ? "\n⚠️  Instalado, mas há motores obrigatórios ausentes (veja acima). Rode `npx motion doctor` após instalá-los." : "\n🎉 MOTION Studio pronto.");
-  log("Próximos passos: `npx motion doctor` · `npx motion create video <nome>`");
+  log(r.enginesOk === false ? "\n⚠️  Motion Studio instalado; alguns motores locais ainda precisam ser instalados (veja acima)." : "\n🎉 Motion Studio instalado e pronto para usar.");
+  log("Próximo passo: abra este projeto no seu agente e descreva o que deseja criar.");
+  log("Diagnóstico opcional: `npx motion doctor` · Scaffold opcional: `npx motion create video <nome>`");
   log("Integrações externas opcionais (nunca instaladas automaticamente): veja `npx motion list`.");
 }

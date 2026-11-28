@@ -33,7 +33,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "tag": "beta"
+    "tag": "latest"
   },
   "exports": {
     ".": "./lib/main.mjs",

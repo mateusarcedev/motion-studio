@@ -3,10 +3,10 @@
 O comando principal instala o CLI, o Core e as Skills oficiais no projeto atual:
 
 ```bash
-npx @technomanceer/motion-studio@beta init --with-package-json
+npx @technomanceer/motion-studio init
 ```
 
-Esse comando será publicado quando o mantenedor liberar a versão `1.0.0-beta.1`; no momento, a beta está preparada mas ainda não publicada. Se o seu projeto já tem `package.json`, use `npx @technomanceer/motion-studio@beta init` sem `--with-package-json`.
+Esse comando funciona em uma pasta vazia ou em um projeto existente. Em uma pasta vazia, cria um `package.json` mínimo. Em um projeto existente, preserva as configurações atuais e adiciona as dependências exatas do Motion Studio.
 
 ## Preparar o computador uma vez
 
@@ -28,7 +28,7 @@ Esse comando será publicado quando o mantenedor liberar a versão `1.0.0-beta.1
    **Windows:** a execução nativa não foi homologada. Use WSL 2 com Ubuntu e siga os comandos de Linux.
 
 3. Abra o terminal na pasta do seu projeto e execute o comando `init` acima.
-4. Confira o computador:
+4. Se quiser conferir o computador antes de produzir, rode o diagnóstico opcional:
 
    ```bash
    npx motion doctor
@@ -56,12 +56,7 @@ O último comando pode pedir senha de administrador para instalar componentes do
 - Detecta conflitos, preserva conteúdo diferente e registra hashes para conferir Skills e instalação.
 - Não instala nem configura o provedor/agente de IA, não conecta o Doop e não altera configurações globais do usuário.
 
-O perfil padrão instala as 17 Skills públicas incluídas nesta versão. Perfis menores estão disponíveis se quiser escolher menos arquivos:
-
-```bash
-npx @technomanceer/motion-studio@beta init --profile=motion
-npx @technomanceer/motion-studio@beta init --profile=social
-```
+O comando oficial instala o perfil padrão com as 17 Skills públicas desta versão. A seleção de perfis menores é uma opção avançada da CLI; o primeiro uso não exige parâmetros adicionais.
 
 ## Usar com um agente
 

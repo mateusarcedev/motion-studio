@@ -35,10 +35,10 @@ const sha = (buf) => createHash("sha256").update(buf).digest("hex");
   }
   for (const m of Object.values(manifests)) {
     if (m.publishConfig?.access !== "public") problems.push(`${m.name}: publishConfig.access deve ser public`);
-    if (m.publishConfig?.tag !== "beta") problems.push(`${m.name}: publishConfig.tag deve ser beta`);
+    if (m.publishConfig?.tag !== "latest") problems.push(`${m.name}: publishConfig.tag deve ser latest`);
     if (!m.license) problems.push(`${m.name}: licença ausente`);
   }
-  step("R1", "Versionamento e dependências internas exatas", problems.length ? "FAIL" : "PASS", problems.join("; ") || `4 pacotes em ${VERSION}, deps internas exatas, tag de distribuição verificada no manifesto:`);
+  step("R1", "Versionamento e dependências internas exatas", problems.length ? "FAIL" : "PASS", problems.join("; ") || `4 pacotes em ${VERSION}, deps internas exatas, dist-tag latest declarada nos manifestos`);
 }
 
 // 3 ── tarballs
