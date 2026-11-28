@@ -13,10 +13,11 @@ const skillsRoot = path.join(root, "packages", "motion-skills");
 
 test("public Skills manifest identifies exactly the installable catalog", async () => {
   const manifest = JSON.parse(await readFile(path.join(skillsRoot, "public-skills.json"), "utf8"));
+  const packageManifest = JSON.parse(await readFile(path.join(skillsRoot, "package.json"), "utf8"));
   const publicSkills = await listSkills();
   const localSkills = await listLocalSkills();
 
-  assert.equal(manifest.package.version, "1.1.1");
+  assert.equal(manifest.package.version, packageManifest.version);
   assert.equal(publicSkills.length, manifest.skills.length);
   assert.equal(localSkills.length, 57, "the complete local catalog remains intact");
   assert.deepEqual(publicSkills.map(({ name }) => name).sort(), manifest.skills.map(({ name }) => name).sort());

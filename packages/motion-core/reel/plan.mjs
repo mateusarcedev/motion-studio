@@ -555,7 +555,7 @@ export async function planEdit(sourcePath, { analysis = null, transcript = null,
     qa: resolveQaParams(preset, opt.qa),
     effective: { cut, zoom: zoomCfg, overlays: ovCfg },
     review, decisions, warnings,
-    provenance: { engine: "motion-core/reel", engineVersion: "1.1.1+reel", ffmpeg: tools.version, analysisSchema: analysis.schema, transcriptProvider: transcriptInfo?.provider?.id ?? null },
+    provenance: { engine: "motion-core/reel", engineVersion: "1.0.0-beta.1+reel", ffmpeg: tools.version, analysisSchema: analysis.schema, transcriptProvider: transcriptInfo?.provider?.id ?? null },
   };
   timeline.hash = timelineHash(timeline, { file: opt.timelineFile });
   return timeline;

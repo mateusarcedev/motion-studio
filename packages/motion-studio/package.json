@@ -1,7 +1,7 @@
 {
   "name": "@technomanceer/motion-studio",
-  "version": "1.1.1",
-  "description": "Instalador público do MOTION Studio: `npx @technomanceer/motion-studio init` instala CLI, Core e as Skills oficiais e integra aos agentes.",
+  "version": "1.0.0-beta.1",
+  "description": "Instalador público do MOTION Studio: instala CLI, Core e as Skills oficiais no projeto para uso com agentes.",
   "type": "module",
   "bin": {
     "motion-studio": "./bin/motion-studio.mjs"
@@ -12,10 +12,14 @@
     "README.md"
   ],
   "dependencies": {
-    "@technomanceer/motion-cli": "1.1.1"
+    "@technomanceer/motion-cli": "1.0.0-beta.1"
   },
   "engines": {
     "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "beta"
   },
   "keywords": [
     "motion",
@@ -33,9 +37,5 @@
     "type": "git",
     "url": "https://github.com/mateusarcedev/motion-studio.git",
     "directory": "packages/motion-studio"
-  },
-  "publishConfig": {
-    "access": "public",
-    "tag": "next"
   }
 }

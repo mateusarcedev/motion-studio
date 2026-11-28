@@ -12,7 +12,7 @@ const manifest = JSON.parse(await readFile(path.join(packageDir, "public-skills.
 const lock = JSON.parse(await readFile(path.join(root, "skills-lock.json"), "utf8"));
 
 assert.equal(pkg.name, "@technomanceer/motion-studio-skills");
-assert.equal(pkg.version, "1.1.1");
+assert.match(pkg.version, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
 assert.equal(manifest.package.name, pkg.name);
 assert.equal(manifest.package.version, pkg.version);
 assert.equal(manifest.integrity.algorithm, "sha256");

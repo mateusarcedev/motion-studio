@@ -31,9 +31,14 @@ const sha = (buf) => createHash("sha256").update(buf).digest("hex");
   for (const m of Object.values(manifests)) for (const [n, v] of Object.entries({ ...m.dependencies, ...m.peerDependencies })) {
     if (n.startsWith("@technomanceer/") && v !== VERSION) problems.push(`${m.name} → ${n}@${v} (esperado ${VERSION})`);
     if (/^(file|workspace|link):/.test(v)) problems.push(`${m.name} → ${n} usa ${v}`);
-    if (/-(rc|alpha|beta|next)/.test(v) && n.startsWith("@technomanceer/")) problems.push(`${m.name} depende de prerelease ${n}@${v}`);
+    if (/-(rc|alpha|beta|next)/i.test(v) && n.startsWith("@technomanceer/") && v !== VERSION) problems.push(`${m.name} depende de prerelease incompatível ${n}@${v}`);
   }
-  step("R1", "Versionamento e dependências internas exatas", problems.length ? "FAIL" : "PASS", problems.join("; ") || `4 pacotes em ${VERSION}, deps internas exatas, sem prerelease/file:`);
+  for (const m of Object.values(manifests)) {
+    if (m.publishConfig?.access !== "public") problems.push(`${m.name}: publishConfig.access deve ser public`);
+    if (m.publishConfig?.tag !== "beta") problems.push(`${m.name}: publishConfig.tag deve ser beta`);
+    if (!m.license) problems.push(`${m.name}: licença ausente`);
+  }
+  step("R1", "Versionamento e dependências internas exatas", problems.length ? "FAIL" : "PASS", problems.join("; ") || `4 pacotes em ${VERSION}, deps internas exatas, tag de distribuição verificada no manifesto:`);
 }
 
 // 3 ── tarballs
@@ -175,7 +180,7 @@ window.__MOTION_READY__ = createLottieMotion(document.getElementById("box"), dat
     step("R15", "Compatibilidade com Node.js 20, 22 e 24", state, `${detail}${missing.length ? ` · faltam Node ${missing.join(", ")}` : ""}; engines >=20`);
   }
   const who = sh("npm", ["whoami"]);
-  step("R16", "Autenticação npm", who.status === 0 ? "PASS" : "BLOCKED", who.status === 0 ? `logado como ${who.stdout.trim()}` : "npm login necessário");
+  step("R16", "Autenticação npm (identidade omitida)", who.status === 0 ? "PASS" : "BLOCKED", who.status === 0 ? "sessão npm autenticada; identidade não registrada" : "npm login necessário antes da publicação");
   const free = [];
   for (const m of Object.values(manifests)) { const r = sh("npm", ["view", `${m.name}@${VERSION}`, "version"]); free.push(`${m.name}@${VERSION} ${r.status !== 0 && /E404/.test(r.stderr) ? "livre" : r.status === 0 ? "JÁ EXISTE" : "?"}`); }
   step("R17", "Versão ainda não publicada no registro", free.every((f) => f.endsWith("livre")) ? "PASS" : "FAIL", free.join(" · "));
