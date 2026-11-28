@@ -1,6 +1,6 @@
 # Missão 25 — validação integrada e maturidade funcional
 
-**Resultado:** missão parcialmente concluída. As produções locais A/B e o caminho CLI/MCP em Node 24 foram demonstrados. Dois runs do CI reproduziram divergências de saída final: paridade CLI × MCP e determinismo same-machine, ambos sob Node 22. O run mais recente passou, mas não estabelece causa nem resolve a ocorrência intermitente, que continua aberta.
+**Resultado:** missão parcialmente concluída. As produções locais A/B e o caminho CLI/MCP em Node 24 foram demonstrados. O CI reproduziu diferenças CLI × MCP em Node 22 e Node 20, além de uma divergência same-machine em Node 22. Uma execução completa passou entre as falhas, mas não estabelece causa nem resolve a ocorrência intermitente, que continua aberta.
 **Base:** `fbae624806e1869ae3ec3de4acc84ea9f779c264` em `main`, limpa e sincronizada no início.
 **Execução final:** `m25-20261128-07`; runtimes locais Node 24.16.0, Python 3.14.5, FFmpeg 8.0.1 e Chromium 156.0.8078.4.
 **Escopo remoto Doop em M25:** zero operações remotas; utilizamos somente o readback local que veio do piloto autorizado da M6.
@@ -41,7 +41,7 @@ Na integração Doop, M25 importou localmente os seis frames do readback M6, nor
 
 Nenhuma capacidade está marcada como `EXPERIMENTAL`, `BLOCKED` ou `NOT_IMPLEMENTED` nesta matriz porque todos os itens solicitados têm alguma implementação ou evidência anterior. As qualificações de maturidade aparecem como `PARTIAL`; isso não significa que um caminho não demonstrado esteja disponível.
 
-**Paridade CLI × MCP (maturidade transversal): PARTIAL.** A composição B de M25 foi idêntica no ambiente local Node 24/FFmpeg 8. O teste integrado de reel no CI também passou em Node 20 e 24, mas falhou em Node 22.23.5/FFmpeg 6.1.1 com vídeo final diferente. Essa nova reprodução impede generalizar a igualdade para todos os runtimes e composições.
+**Paridade CLI × MCP (maturidade transversal): PARTIAL.** A composição B de M25 foi idêntica no ambiente local Node 24/FFmpeg 8. O CI registrou resultados diferentes no teste integrado de reel: falhou em Node 22.23.5/FFmpeg 6.1.1 e reapareceu em Node 20.20.2/FFmpeg 6.1.1; uma execução subsequente passou. Essas evidências impedem generalizar a igualdade para todos os runtimes e composições.
 
 ## Cenários executados
 
@@ -87,7 +87,7 @@ Comparação de paridade: 900 frames, 30 fps, 640×360, scale 1, seed 23, CRF 18
 
 Essa aprovação mostra a paridade da composição e dos parâmetros testados neste runtime Node 24.16.0/FFmpeg 8.0.1/Chromium 156. Não resolve a ocorrência Node 22/FFmpeg 6.1.1, reproduzida no CI M25 abaixo: ela permanece **ABERTA, sem causa raiz identificada**. Não houve retry para transformar divergência em sucesso.
 
-## Nova reprodução do incidente de paridade no CI
+## Reproduções do incidente de paridade no CI
 
 O run [46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569) reproduziu a divergência no job Node 22, em tests/mcp_parity.test.mjs:126. O job registrou 381 testes aprovados, 1 falha e 2 skips preexistentes, em 35 arquivos. Os jobs Node 20 e Node 24 passaram; Python independente, Skills/catálogo e determinismo também passaram. O release gate manual foi ignorado.
 
@@ -111,6 +111,16 @@ Executamos o replay focado já existente sobre cada conjunto `a` e `b`, com duas
 
 Não foi feita nova investigação de causa raiz, não houve retry do gate e nenhum critério foi relaxado. A ocorrência de paridade CLI × MCP e a divergência interna de renderização permanecem abertas; os registros disponíveis não permitem afirmar que sejam o mesmo defeito.
 
+### Reaparecimento CLI × MCP no Node 20
+
+O run final [46183515296](https://github.com/mateusarcedev/motion-studio/actions/runs/46183515296), commit `5b022b1`, falhou em `tests/mcp_parity.test.mjs:63` no job Node 20.20.2/V8 11.3.244.8, Ubuntu 24.04 (kernel 7.0.0-1020-azure), AMD EPYC 9V74 com quatro CPUs, concorrência 1 e FFmpeg 6.1.1-3ubuntu5. A versão Chromium não foi capturada no artefato deste teste. A suíte Node 20 registrou 381 aprovados, uma falha e dois skips em 35 arquivos; a falha levou 49,75 s e a suíte 423,86 s.
+
+O SHA-256 da entrada (`3e3df029a4ef4dbad5666e6a3f79ae0f1cabf468aebf2b40661eb3938c7b1e2b`) e os hashes de timeline coincidem. WAV de voz, preview, legendas ASS e os três segmentos codificados também coincidem. `segments.txt` difere somente pelos caminhos absolutos dos workspaces. Os argumentos finais de FFmpeg são iguais depois de desconsiderar esses caminhos e nomes temporários. A comparação marcou `video.decoded`, `video.packets` e `container` diferentes; os hashes de áudio decodificado e dos pacotes AAC são iguais.
+
+Os MP4s CLI e MCP deste run são exatamente os mesmos dois artefatos já vistos no run Node 22 [46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569), mas atribuídos ao cliente oposto: agora CLI=`97b607…`, MCP=`280f33…`; naquele run CLI=`280f33…`, MCP=`97b607…`. O par já havia sido decodificado no run anterior, com cinco frames diferentes (74–78). A inversão observada não determina a causa nem qual camada a produz. O resumo, todos os hashes e os links dos artefatos estão em [node20-parity-ci-46183515296.json](../../projects/mission-25/evidence/m25-20261128-07-node20-parity-ci-46183515296.json); a cópia completa de 70 MB permanece em `projects/mission-25/out/`, ignorada pelo Git.
+
+Executamos o replay focado sobre os diretórios CLI e MCP preservados, duas composições finais novas por origem. No host Node 24.16.0/FFmpeg 8.0.1, as quatro saídas tiveram SHA-256 `67e573796ed246a09c8ed7526cdf6a9d0ad7e9f72f7c3957411c6539660bb3d4`, com streams e contêiner idênticos dentro de cada replay e entradas inalteradas. Ambos retornaram **INCONCLUSIVE** (código 2), pois a diferença não reapareceu fora do ambiente Node 20/FFmpeg 6. Isso não fecha nem enfraquece o incidente.
+
 ## Artefatos e integridade
 
 Todos os 1.350 PNGs de resolução final têm hash individual registrado. Os vídeos finais, HTMLs derivados, fontes M6, áudio, screenshots de contato e evidências QA estão resumidos em [m25-20261128-07-artifact-manifest.json](../../projects/mission-25/evidence/m25-20261128-07-artifact-manifest.json), incluindo tamanhos e hashes dos arquivos. Os MP4s completos e frames permanecem em `projects/mission-25/out/m25-20261128-07/`, ignorados pelo Git; o repositório versiona folhas de contato, QA e manifestos menores.
@@ -133,7 +143,7 @@ As cópias de preparação 01–06 foram iterações intermediárias descartadas
 - `test:quick` não foi repetido porque a seleção executou uma cobertura maior, incluindo suítes de QA, MCP, paridade, reel e áudio. `test:ci`, `test:py` completo, release gate, empacotamento e homologações externas não foram executados localmente. A validação ampla foi delegada ao CI da matriz Node 20/22/24 e jobs independentes existentes; nenhum pacote foi publicado.
 - As métricas locais foram preservadas em [validation-metrics.json](../../projects/mission-25/evidence/m25-20261128-07-validation-metrics.json). O diretório de masters e frames permanece ignorado pelo Git.
 
-**CI remoto:** o [run 46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569) falhou na paridade CLI × MCP no job Node 22; Node 20/24, Python, Skills/catálogo e determinismo passaram. O run posterior [46169762678](https://github.com/mateusarcedev/motion-studio/actions/runs/46169762678) passou Node 20/22/24, Python e Skills/catálogo, mas falhou no determinismo same-machine. O run mais recente, [46182585210](https://github.com/mateusarcedev/motion-studio/actions/runs/46182585210), no commit documental `6819652`, passou nos jobs Node 20/22/24, Python, Skills/catálogo e determinismo. A etapa de anexar evidência de paridade foi ignorada porque o teste passou. O gate de release manual foi ignorado nos três runs. O resultado verde mais recente não apaga as divergências anteriores nem demonstra resolução; M25 permanece **PARCIAL**, com incidentes abertos. Sem release ou publicação npm.
+**CI remoto:** o [run 46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569) falhou na paridade CLI × MCP em Node 22. O [run 46169762678](https://github.com/mateusarcedev/motion-studio/actions/runs/46169762678) passou a matriz Node/Python/Skills, mas falhou no determinismo same-machine. O run seguinte [46182585210](https://github.com/mateusarcedev/motion-studio/actions/runs/46182585210) passou em todos os jobs não manuais. O run final [46183515296](https://github.com/mateusarcedev/motion-studio/actions/runs/46183515296) passou Node 22/24, Python, Skills/catálogo e determinismo, mas voltou a falhar na paridade CLI × MCP em Node 20. O gate manual de release foi ignorado nos quatro runs. A falha mais recente mantém a validação remota da M25 não aprovada integralmente; a missão permanece **PARCIAL** e o incidente aberto. Sem release ou publicação npm.
 
 ## Próximas recomendações
 
