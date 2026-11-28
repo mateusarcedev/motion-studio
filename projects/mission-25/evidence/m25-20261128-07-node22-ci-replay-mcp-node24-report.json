@@ -1,0 +1,207 @@
+{
+  "schema": "motion.determinism.final-replay",
+  "schemaVersion": 1,
+  "status": "INCONCLUSIVE",
+  "startedAt": "2026-11-28T17:09:58.550Z",
+  "sourceDir": "/tmp/m25-cifailure-46168046569/full/mcp",
+  "sourceRunCount": 2,
+  "expectDifference": true,
+  "cachePolicy": {
+    "freshOutputDirectoryPerAttempt": true,
+    "reusedRenderOutputs": false,
+    "sourceInputsHashedBeforeAndAfter": true,
+    "note": "Only preserved intermediate inputs are reused; output files and FFmpeg work dirs are unique."
+  },
+  "evidenceDir": "/home/mateusarcedev/projetos/motion-studio/projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-mcp-node24/determinism-final-5zwyU6",
+  "attempts": [
+    {
+      "index": 1,
+      "status": "COMPLETED",
+      "output": "/home/mateusarcedev/projetos/motion-studio/projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-mcp-node24/determinism-final-5zwyU6/attempt-01/replay.mp4",
+      "sha256": "67e573796ed246a09c8ed7526cdf6a9d0ad7e9f72f7c3957411c6539660bb3d4",
+      "truePeak": {
+        "ceilingDbtp": -1.5,
+        "attempts": [
+          {
+            "gainDb": 0,
+            "truePeakDbtp": -3.72
+          }
+        ],
+        "ok": true
+      },
+      "warnings": [],
+      "composeSec": 5.44
+    },
+    {
+      "index": 2,
+      "status": "COMPLETED",
+      "output": "/home/mateusarcedev/projetos/motion-studio/projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-mcp-node24/determinism-final-5zwyU6/attempt-02/replay.mp4",
+      "sha256": "67e573796ed246a09c8ed7526cdf6a9d0ad7e9f72f7c3957411c6539660bb3d4",
+      "truePeak": {
+        "ceilingDbtp": -1.5,
+        "attempts": [
+          {
+            "gainDb": 0,
+            "truePeakDbtp": -3.72
+          }
+        ],
+        "ok": true
+      },
+      "warnings": [],
+      "composeSec": 5.3
+    }
+  ],
+  "comparisons": [
+    {
+      "referenceAttempt": 1,
+      "attempt": 2,
+      "status": "identical",
+      "identical": true,
+      "different": [],
+      "streams": {
+        "video": {
+          "decoded": {
+            "a": "fe0a6282119fdde132f7dedb3c42dbc78f96a3d4e3ea428ef98e6edb7634ba3a",
+            "b": "fe0a6282119fdde132f7dedb3c42dbc78f96a3d4e3ea428ef98e6edb7634ba3a",
+            "identical": true
+          },
+          "packets": {
+            "a": "6872f45ecde38c99ab9470d499e50be084127f9860f693d833d64fbd64a05aa0",
+            "b": "6872f45ecde38c99ab9470d499e50be084127f9860f693d833d64fbd64a05aa0",
+            "identical": true
+          }
+        },
+        "audio": {
+          "decoded": {
+            "a": "6f3b78d63b9a1d44f33b63c2208ca62b0b1e8bd7651bd847cdad421999d2bbc5",
+            "b": "6f3b78d63b9a1d44f33b63c2208ca62b0b1e8bd7651bd847cdad421999d2bbc5",
+            "identical": true
+          },
+          "packets": {
+            "a": "7b49f2181ce8a8cc5854c5cdee44dc45c1673755fcab32ea4cc95f2a7fffc5b7",
+            "b": "7b49f2181ce8a8cc5854c5cdee44dc45c1673755fcab32ea4cc95f2a7fffc5b7",
+            "identical": true
+          }
+        }
+      },
+      "container": {
+        "a": "67e573796ed246a09c8ed7526cdf6a9d0ad7e9f72f7c3957411c6539660bb3d4",
+        "b": "67e573796ed246a09c8ed7526cdf6a9d0ad7e9f72f7c3957411c6539660bb3d4",
+        "identical": true
+      },
+      "errors": []
+    }
+  ],
+  "executionErrors": [],
+  "source": {
+    "renderReport": "/tmp/m25-cifailure-46168046569/full/mcp/reel.render.json",
+    "timeline": "/tmp/m25-cifailure-46168046569/full/mcp/reel.timeline.json",
+    "workDir": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm",
+    "originalRenderSha256": "97b607bb476566d4f8b03e26581e28a8977ec9ef984c90856ef11bf10e0d12e0",
+    "sourceFfmpeg": "6.1.1-3ubuntu5",
+    "sourceChromium": null,
+    "inputHashes": [
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.render.json",
+        "bytes": 9051,
+        "sha256": "03b5ac4d1fa33fd5c93229a93a87f0725018cbf624bdcc8269701215423d339c"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.timeline.json",
+        "bytes": 17512,
+        "sha256": "cdab834b0d7e36c52bc7365db98d53aad9bd57fd189375371c847b89079c734a"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/seg-001.mp4",
+        "bytes": 2830008,
+        "sha256": "e017602e4f7fe4eac10b49cb961b832a3c22697ed036d6a05b91e552a2788c66"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/seg-002.mp4",
+        "bytes": 7505235,
+        "sha256": "0a5e346169b9d2abefc048f7c8f47efa42bb87f9fd76dbf018d091852d1330e9"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/seg-003.mp4",
+        "bytes": 3489905,
+        "sha256": "f6a1619591db3b6017a9b0fae5fcf6020c0d5cf5378c5264febdd235c34cb51c"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/voice.wav",
+        "bytes": 1756902,
+        "sha256": "4a3bcef909b72826a2e7f6b448dde7ea05b6ae4380c92ff55efd415a836301d0"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/captions.ass",
+        "bytes": 2350,
+        "sha256": "543ad567ba1a0c0b5bd1941106d158bf577c9a1a8e648d852f92b4bd6bfc527a"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/conf/fonts/Inter-700.woff2",
+        "bytes": 24356,
+        "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+      }
+    ]
+  },
+  "environment": {
+    "node": "v24.16.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "cpus": 4,
+    "memoryGb": 6,
+    "ffmpeg": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+    "chromium": {
+      "used": false,
+      "version": null,
+      "reason": "The final-stage replay consumes preserved overlay PNGs and does not launch Chromium."
+    }
+  },
+  "ffmpegCommands": "/home/mateusarcedev/projetos/motion-studio/projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-mcp-node24/determinism-final-5zwyU6/ffmpeg-commands.log",
+  "inputIntegrity": {
+    "unchanged": true,
+    "afterHashes": [
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.render.json",
+        "sha256": "03b5ac4d1fa33fd5c93229a93a87f0725018cbf624bdcc8269701215423d339c"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.timeline.json",
+        "sha256": "cdab834b0d7e36c52bc7365db98d53aad9bd57fd189375371c847b89079c734a"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/seg-001.mp4",
+        "sha256": "e017602e4f7fe4eac10b49cb961b832a3c22697ed036d6a05b91e552a2788c66"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/seg-002.mp4",
+        "sha256": "0a5e346169b9d2abefc048f7c8f47efa42bb87f9fd76dbf018d091852d1330e9"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/seg-003.mp4",
+        "sha256": "f6a1619591db3b6017a9b0fae5fcf6020c0d5cf5378c5264febdd235c34cb51c"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/voice.wav",
+        "sha256": "4a3bcef909b72826a2e7f6b448dde7ea05b6ae4380c92ff55efd415a836301d0"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/mcp/reel.work/render-e3828ea1-4694-4944-a169-c43c2d35a334-sh3Ffm/captions.ass",
+        "sha256": "543ad567ba1a0c0b5bd1941106d158bf577c9a1a8e648d852f92b4bd6bfc527a"
+      },
+      {
+        "path": "/tmp/m25-cifailure-46168046569/full/conf/fonts/Inter-700.woff2",
+        "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+      }
+    ]
+  },
+  "classification": {
+    "status": "INCONCLUSIVE",
+    "exitCode": 2,
+    "confirmedDifferences": 0,
+    "inconclusiveComparisons": 0,
+    "reason": "expected-difference-was-not-reproduced"
+  },
+  "finishedAt": "2026-11-28T17:10:13.459Z",
+  "reportPath": "/home/mateusarcedev/projetos/motion-studio/projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-mcp-node24/determinism-final-5zwyU6/report.json"
+}

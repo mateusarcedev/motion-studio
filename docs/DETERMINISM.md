@@ -37,3 +37,9 @@ Outra diferença real foi observada no run M24 [45884408723](https://github.com/
 ## Limite
 
 Não há modo `--strict-determinism` nem promessa de identidade binária entre máquinas. Para validação entre hosts, compare visualmente os quadros e o áudio.
+
+## Reprodução em M25 — 28/11/2026
+
+O run [46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569), no job Node 22, voltou a registrar diferença CLI × MCP com Node 22.23.5, FFmpeg 6.1.1-3ubuntu5 e concorrência de teste 1. Os hashes da entrada, timeline, WAV de voz, preview, legendas ASS e dos três segmentos foram iguais; os arquivos de concatenação diferiam somente pelos caminhos dos workspaces. Os argumentos FFmpeg do estágio final eram iguais após normalizar os paths. A comparação confirmou diferença em vídeo decodificado, pacotes de vídeo e contêiner, mas áudio decodificado e pacotes idênticos. A decodificação local dos dois MP4s encontrou cinco frames diferentes (índices 74–78 de 183). A versão do Chromium não foi capturada.
+
+Os artefatos completos e logs estão ligados no run do CI e preservados no registro [M25](../projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/README.md). O replay focado dos intermediários CLI e MCP, duas execuções cada no host Node 24.16.0 / FFmpeg 8.0.1, produziu saídas idênticas; como a diferença esperada não reapareceu, ambos os replays retornaram INCONCLUSIVE. Esse ambiente não reproduz a falha Node 22/FFmpeg 6. A causa raiz continua desconhecida; a ocorrência permanece aberta, sem relaxar os critérios ou usar retries para mascará-la.

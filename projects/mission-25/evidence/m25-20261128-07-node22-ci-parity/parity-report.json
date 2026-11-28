@@ -1,0 +1,173 @@
+{
+  "node": "v22.23.5",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "cpus": 4,
+  "inputSha256": "3e3df029a4ef4dbad5666e6a3f79ae0f1cabf468aebf2b40661eb3938c7b1e2b",
+  "cliTimelineHash": "d706cf2cf77540d7f506cbc2b52eb422b7264efde7c81fddbbd59aa01ddcbfe9",
+  "mcpTimelineHash": "d706cf2cf77540d7f506cbc2b52eb422b7264efde7c81fddbbd59aa01ddcbfe9",
+  "compare": {
+    "status": "different",
+    "identical": false,
+    "different": [
+      "video.decoded",
+      "video.packets",
+      "container"
+    ],
+    "streams": {
+      "video": {
+        "decoded": {
+          "a": "3f488e55be49084ddc10977653e4b4f51665393d358bc268121a9344d9313a2e",
+          "b": "583ba61ea52105ec30674e07676079092efe99683eb8a0249c1768a002a71dac",
+          "identical": false
+        },
+        "packets": {
+          "a": "9f54c69ffc7da9ce19c9f0d6442b150491f629b7e7038437feb142ae5b458a53",
+          "b": "254e39693ed8545b0b8934b56edc9c078579bb2108fe9416ffb0f1c65aaa5de7",
+          "identical": false
+        }
+      },
+      "audio": {
+        "decoded": {
+          "a": "6f3b78d63b9a1d44f33b63c2208ca62b0b1e8bd7651bd847cdad421999d2bbc5",
+          "b": "6f3b78d63b9a1d44f33b63c2208ca62b0b1e8bd7651bd847cdad421999d2bbc5",
+          "identical": true
+        },
+        "packets": {
+          "a": "7b49f2181ce8a8cc5854c5cdee44dc45c1673755fcab32ea4cc95f2a7fffc5b7",
+          "b": "7b49f2181ce8a8cc5854c5cdee44dc45c1673755fcab32ea4cc95f2a7fffc5b7",
+          "identical": true
+        }
+      }
+    },
+    "container": {
+      "a": "280f3345c8586ba5fcb235c4f812f4bc3aabe5d0369597167d3be49a561694a0",
+      "b": "97b607bb476566d4f8b03e26581e28a8977ec9ef984c90856ef11bf10e0d12e0",
+      "identical": false
+    },
+    "errors": []
+  },
+  "stages": [
+    {
+      "dir": "cli",
+      "voiceWav": "4a3bcef909b72826a2e7f6b448dde7ea05b6ae4380c92ff55efd415a836301d0",
+      "preview": "5e3e12540632f124725d0060ad32dd9d2fe7b561e8b5360a51ddc84197a0576e",
+      "captions": "543ad567ba1a0c0b5bd1941106d158bf577c9a1a8e648d852f92b4bd6bfc527a",
+      "segmentManifestSha256": "f20158bc04f6d189da941ea710c8ed88eb26a39274ef1bac5b5c73c4b43df2c0",
+      "segments": [
+        {
+          "name": "seg-001.mp4",
+          "sha256": "e017602e4f7fe4eac10b49cb961b832a3c22697ed036d6a05b91e552a2788c66"
+        },
+        {
+          "name": "seg-002.mp4",
+          "sha256": "0a5e346169b9d2abefc048f7c8f47efa42bb87f9fd76dbf018d091852d1330e9"
+        },
+        {
+          "name": "seg-003.mp4",
+          "sha256": "f6a1619591db3b6017a9b0fae5fcf6020c0d5cf5378c5264febdd235c34cb51c"
+        }
+      ],
+      "latency": {
+        "measured": {
+          "samples": 1196,
+          "seconds": 0.024916666666666667,
+          "envelopeCorrelation": 0.9735
+        },
+        "residual": {
+          "samples": 0,
+          "seconds": 0,
+          "envelopeCorrelation": 0.9538
+        }
+      },
+      "loudness": {
+        "order": "gain → expander → [music] → readjust(1×) → limiter(peaks)",
+        "measured": {
+          "integratedLufs": -19.85,
+          "truePeakDbtp": -6.63
+        },
+        "gainDb": 5.85,
+        "readjustGainDb": -0.01,
+        "peakBeforeLimiterDbtp": -3.8,
+        "limiter": null,
+        "channels": 2,
+        "result": {
+          "integratedLufs": -14,
+          "truePeakDbtp": -3.8,
+          "lraLu": 0.3
+        }
+      },
+      "truePeak": {
+        "ceilingDbtp": -1.5,
+        "attempts": [
+          {
+            "gainDb": 0,
+            "truePeakDbtp": -3.72
+          }
+        ],
+        "ok": true
+      },
+      "ffmpeg": "6.1.1-3ubuntu5"
+    },
+    {
+      "dir": "mcp",
+      "voiceWav": "4a3bcef909b72826a2e7f6b448dde7ea05b6ae4380c92ff55efd415a836301d0",
+      "preview": "5e3e12540632f124725d0060ad32dd9d2fe7b561e8b5360a51ddc84197a0576e",
+      "captions": "543ad567ba1a0c0b5bd1941106d158bf577c9a1a8e648d852f92b4bd6bfc527a",
+      "segmentManifestSha256": "4f6ca70d290581b8011eacfd4349209d2a493a2bda03fbc1a864eb61d5cb72ec",
+      "segments": [
+        {
+          "name": "seg-001.mp4",
+          "sha256": "e017602e4f7fe4eac10b49cb961b832a3c22697ed036d6a05b91e552a2788c66"
+        },
+        {
+          "name": "seg-002.mp4",
+          "sha256": "0a5e346169b9d2abefc048f7c8f47efa42bb87f9fd76dbf018d091852d1330e9"
+        },
+        {
+          "name": "seg-003.mp4",
+          "sha256": "f6a1619591db3b6017a9b0fae5fcf6020c0d5cf5378c5264febdd235c34cb51c"
+        }
+      ],
+      "latency": {
+        "measured": {
+          "samples": 1196,
+          "seconds": 0.024916666666666667,
+          "envelopeCorrelation": 0.9735
+        },
+        "residual": {
+          "samples": 0,
+          "seconds": 0,
+          "envelopeCorrelation": 0.9538
+        }
+      },
+      "loudness": {
+        "order": "gain → expander → [music] → readjust(1×) → limiter(peaks)",
+        "measured": {
+          "integratedLufs": -19.85,
+          "truePeakDbtp": -6.63
+        },
+        "gainDb": 5.85,
+        "readjustGainDb": -0.01,
+        "peakBeforeLimiterDbtp": -3.8,
+        "limiter": null,
+        "channels": 2,
+        "result": {
+          "integratedLufs": -14,
+          "truePeakDbtp": -3.8,
+          "lraLu": 0.3
+        }
+      },
+      "truePeak": {
+        "ceilingDbtp": -1.5,
+        "attempts": [
+          {
+            "gainDb": 0,
+            "truePeakDbtp": -3.72
+          }
+        ],
+        "ok": true
+      },
+      "ffmpeg": "6.1.1-3ubuntu5"
+    }
+  ]
+}

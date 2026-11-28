@@ -1,0 +1,7 @@
+a927fbbce2faa9d9667d2cfeb481e7f76f39e7a15c943f3c91c9d8d3333a92f4  projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/environment.json
+ea2af63b255b86aff2f3214b48e2d81cfbab5b0eff3b41ecd3e6049d8fa29c6e  projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/parity-report.json
+c77cbab223ff24713a90e6d25f735ed02fb4a008c9c9eed28c02b91a20ca40d1  projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/ffmpeg-commands-evidence.json
+132fdc0c873b21d913c5dfbc17e6af48905a46b19b9a318d1f834139587bcd3a  projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-cli-node24-report.json
+22ebc1a9b67162fffcc05c8d313a0b7dcfd1eee5b673255468c39742dac433fd  projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-cli-node24-ffmpeg-commands-evidence.json
+522c44122ef6afd604b4fd748c410d106faf63f04d036d43086bf0927b0d16a2  projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-mcp-node24-report.json
+664d6c224d70f6f85a3c243b16c41d7d1f74e4ef31a314d9093dd614588151f3  projects/mission-25/evidence/m25-20261128-07-node22-ci-replay-mcp-node24-ffmpeg-commands-evidence.json

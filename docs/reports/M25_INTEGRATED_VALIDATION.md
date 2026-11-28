@@ -1,6 +1,6 @@
 # Missão 25 — validação integrada e maturidade funcional
 
-**Resultado:** capacidades locais de produção e paridade CLI/MCP demonstradas. A missão está concluída com limitações parciais de qualidade heurística e integração externa explicitamente mantidas.
+**Resultado:** missão parcialmente concluída. As produções locais A/B e o caminho CLI/MCP em Node 24 foram demonstrados, mas o CI reproduziu uma divergência final de vídeo no job Node 22. A ocorrência continua aberta e sem causa raiz.
 **Base:** `fbae624806e1869ae3ec3de4acc84ea9f779c264` em `main`, limpa e sincronizada no início.
 **Execução final:** `m25-20261128-07`; runtimes locais Node 24.16.0, Python 3.14.5, FFmpeg 8.0.1 e Chromium 156.0.8078.4.
 **Escopo remoto Doop em M25:** zero operações remotas; utilizamos somente o readback local que veio do piloto autorizado da M6.
@@ -9,7 +9,7 @@
 
 O Motion Studio produziu dois masters novos a partir de composições HTML/SVG frame-driven da campanha fictícia Herbário de Névoa. A campanha vertical foi renderizada a 1080×1920, 30 fps, por 15 segundos, com trilha sintetizada localmente. A peça institucional foi renderizada a 1280×720, 30 fps, por 30 segundos. Os dois MP4s finais passaram todos os checks técnicos de codec, dimensões, cadência, duração e decodificação; o master vertical também passou os checks de áudio e sincronização.
 
-O cliente MCP oficial para Node descobriu as 30 ferramentas e schemas de entrada/saída. A mesma composição institucional foi produzida por CLI e MCP stdio: 900/900 PNGs, SHA-256 do MP4 e hash do stream de vídeo decodificado foram idênticos sob os mesmos parâmetros. Isso confirma este caminho e ambiente; não resolve a divergência histórica intermitente de determinismo, que continua aberta e aguardando reprodução.
+O cliente MCP oficial para Node descobriu as 30 ferramentas e schemas de entrada/saída. A mesma composição institucional foi produzida por CLI e MCP stdio: 900/900 PNGs, SHA-256 do MP4 e hash do stream de vídeo decodificado foram idênticos sob os mesmos parâmetros. Isso confirma este caminho e ambiente; a ocorrência intermitente continua aberta e sem causa raiz após nova reprodução no CI Node 22.
 
 Na integração Doop, M25 importou localmente os seis frames do readback M6, normalizou a landing, validou 14 tokens locais, gerou storyboard com seis cenas e cinco navegações e validou um plano de exportação `DRY_RUN`. Nenhuma escrita remota foi chamada nesta missão. O round-trip remoto autorizado da M6 continua limitado às 35/35 operações já registradas; tokens globais, biblioteca de componentes, expansão de `<doop-use>`, upload de fontes e CAS atômico permanecem indisponíveis ou não homologados.
 
@@ -40,6 +40,8 @@ Na integração Doop, M25 importou localmente os seis frames do readback M6, nor
 | Diagnóstico e observabilidade | VERIFIED | Doctor, relatórios de QA, hashes por frame/stream, métricas de chamadas e evidência de paridade estão disponíveis em `evidence/`. |
 
 Nenhuma capacidade está marcada como `EXPERIMENTAL`, `BLOCKED` ou `NOT_IMPLEMENTED` nesta matriz porque todos os itens solicitados têm alguma implementação ou evidência anterior. As qualificações de maturidade aparecem como `PARTIAL`; isso não significa que um caminho não demonstrado esteja disponível.
+
+**Paridade CLI × MCP (maturidade transversal): PARTIAL.** A composição B de M25 foi idêntica no ambiente local Node 24/FFmpeg 8. O teste integrado de reel no CI também passou em Node 20 e 24, mas falhou em Node 22.23.5/FFmpeg 6.1.1 com vídeo final diferente. Essa nova reprodução impede generalizar a igualdade para todos os runtimes e composições.
 
 ## Cenários executados
 
@@ -83,7 +85,21 @@ O cliente usado foi `@modelcontextprotocol/client` com `StdioClientTransport`. F
 
 Comparação de paridade: 900 frames, 30 fps, 640×360, scale 1, seed 23, CRF 18, sem áudio. Os dois lados produziram 900 PNGs com SHA-256 por arquivo iguais. O MP4 teve SHA-256 idêntico `fa95d7f506ff539a1805553f94323a000cd3cd7ec78f763b4a1cd1b2eda93568`; o stream de vídeo decodificado (900 frames) teve SHA-256 agregado idêntico `58f3645124a0d98ea61698d0bba7d0925cb444faf351663a0d0906a3f0790b5c`. A primeira divergência foi `null`. A renderização de frames levou 55.605 ms pela CLI e 55.765 ms no handler MCP.
 
-Essa aprovação mostra a paridade da composição e dos parâmetros testados neste runtime Node 24.16.0/FFmpeg 8.0.1/Chromium 156. Não é reprodução nem resolução do incidente histórico em Node 22/24 e FFmpeg 6.1.1: ele permanece **ABERTO, aguardando reprodução**. Não houve retry para transformar divergência em sucesso e a M25 não iniciou nova investigação de causa raiz.
+Essa aprovação mostra a paridade da composição e dos parâmetros testados neste runtime Node 24.16.0/FFmpeg 8.0.1/Chromium 156. Não resolve a ocorrência Node 22/FFmpeg 6.1.1, reproduzida no CI M25 abaixo: ela permanece **ABERTA, sem causa raiz identificada**. Não houve retry para transformar divergência em sucesso.
+
+## Nova reprodução do incidente de paridade no CI
+
+O run [46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569) reproduziu a divergência no job Node 22, em tests/mcp_parity.test.mjs:126. O job registrou 381 testes aprovados, 1 falha e 2 skips preexistentes, em 35 arquivos. Os jobs Node 20 e Node 24 passaram; Python independente, Skills/catálogo e determinismo também passaram. O release gate manual foi ignorado.
+
+O ambiente capturado foi Node 22.23.5 / V8 12.4.254.21-node.57, Ubuntu 24.04, AMD EPYC 9V74 com 4 vCPUs, concorrência 1 e FFmpeg 6.1.1-3ubuntu5. O teste não registrou versão de Chromium. Entrada (SHA-256 3e3df029a4ef4dbad5666e3a6f79ae0f1cabf468aebf2b40661eb3938c7b1e2b), timeline, voz WAV, preview, legendas ASS e três segmentos tiveram hashes iguais entre CLI e MCP. Os arquivos segments.txt diferem apenas pelos caminhos dos workspaces. Os argumentos FFmpeg do estágio final são iguais após normalizar paths e nomes temporários.
+
+A comparação final marcou video.decoded, video.packets e container como diferentes; os streams de áudio permaneceram idênticos. Ao decodificar os MP4s originais do artefato com o FFmpeg local 8.0.1, 5 dos 183 frames diferem (índices 74–78). O hash agregado do vídeo decodificado foi 3f488e55be49084ddc10977653e4b4f51665393d358bc268121a9344d9313a2e no CLI e 583ba61ea52105ec30674e07676079092efe99683eb8a0249c1768a002a71dac no MCP; áudio decodificado e pacotes foram iguais.
+
+O replay focado foi executado duas vezes a partir dos intermediários preservados de cada lado. No host Node 24.16.0/FFmpeg 8.0.1, CLI e MCP produziram em todas as tentativas o mesmo MP4 (SHA-256 67e573796ed246a09c8ed7526cdf6a9d0ad7e9f72f7c3957411c6539660bb3d4) e hashes iguais para todos os streams. Com a opção de incidente esperado, os resultados foram INCONCLUSIVE, pois a diferença não reapareceu nesse ambiente. Isso não explica nem resolve a falha Node 22/FFmpeg 6.
+
+O artefato completo do CI, mcp-parity-node22 (ID 15272686318, 70.458.223 bytes, expira em 2026-12-28), pode ser baixado no [run do GitHub Actions](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569). Os diagnósticos versionados estão em [environment.json](../../projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/environment.json), [parity-report.json](../../projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/parity-report.json) e [captura FFmpeg codificada](../../projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/ffmpeg-commands-evidence.json). A cópia integral do artefato e os MP4s do replay permanecem no diretório out ignorado pelo Git. O [resumo da captura e do replay](../../projects/mission-25/evidence/m25-20261128-07-node22-ci-parity/README.md) registra os hashes dos arquivos versionados.
+
+As evidências localizam a divergência no resultado final de vídeo, depois de entradas e intermediários equivalentes, mas não estabelecem por que o FFmpeg 6 produziu pixels ou pacotes diferentes entre as duas execuções. Não alteramos código, parâmetros de qualidade ou critérios de comparação com base apenas nesta localização.
 
 ## Artefatos e integridade
 
@@ -101,17 +117,21 @@ As cópias de preparação 01–06 foram iterações intermediárias descartadas
 
 ## Testes e CI
 
-- `npm run test:changed -- --explain` selecionou 37 arquivos Node. Resultado do runner Node: **391 aprovados, 0 falhas, 0 skips**, execução 410,9 s; preparação 9,5 s; total do comando 420,5 s. O comando agregado encerrou com código 1 porque o Python local não tinha `pytest` e o verificador encontrou espaços finais em documentação recém-criada. Os espaços foram corrigidos e `git diff --check` será executado no conteúdo staged. Para não repetir a seleção de mídia de sete minutos, o alvo Python selecionado foi rodado isoladamente após instalar `pytest 8.4.2` no `.venv` ignorado: **7 aprovados, 0 falhas, 0 skips**. Portanto a cobertura selecionada passou por runner, mas a invocação agregada original permanece registrada como FAIL de ambiente/validação documental, não como um `test:changed` totalmente verde.
+- `npm run test:changed -- --explain` selecionou 37 arquivos Node. Resultado do runner Node: **391 aprovados, 0 falhas, 0 skips**, execução 410,9 s; preparação 9,5 s; total do comando 420,5 s. O comando agregado encerrou com código 1 porque o Python local não tinha `pytest` e o verificador encontrou espaços finais em documentação recém-criada. Os espaços foram corrigidos e `git diff --cached --check` passou antes do commit. Para não repetir a seleção de mídia de sete minutos, o alvo Python selecionado foi rodado isoladamente após instalar `pytest 8.4.2` no `.venv` ignorado: **7 aprovados, 0 falhas, 0 skips**. Portanto a cobertura selecionada passou por runner, mas a invocação agregada original permanece registrada como FAIL de ambiente/validação documental, não como um `test:changed` totalmente verde.
 - Instrumentação da seleção: 3.592 processos, 2.069 renderizações, 47 inicializações Chromium, 3.066 execuções FFmpeg, 223 ffprobe, 74 execuções Python, 15 subprocessos MCP e 290 fixtures temporárias; pico RSS observado 219.776 KB. Cinco arquivos mais lentos: `reel_editor.test.mjs` (261,6 s), `mcp_parity.test.mjs` (175,4 s), `reel_voice2.test.mjs` (171,8 s), `reel_captions2.test.mjs` (156,6 s) e `installer.test.mjs` (75,1 s). A seleção conservadora foi muito maior do que um ciclo cotidiano de dois minutos; não foi repetida.
 - `node --check` dos dois scripts de cenário passou antes da produção. QA audiovisual dos masters: mídia 15/15 e 10/10 PASS; QA de frames mantém WARN conforme detalhado nas seções A/B.
 - `test:quick` não foi repetido porque a seleção executou uma cobertura maior, incluindo suítes de QA, MCP, paridade, reel e áudio. `test:ci`, `test:py` completo, release gate, empacotamento e homologações externas não foram executados localmente. A validação ampla ficará a cargo do CI da matriz Node 20/22/24 e jobs independentes existentes; nenhum pacote será publicado.
 - As métricas locais foram preservadas em [validation-metrics.json](../../projects/mission-25/evidence/m25-20261128-07-validation-metrics.json). O diretório de masters e frames permanece ignorado pelo Git.
 
-**CI remoto:** pendente do push final; será registrado com link e estado após a execução. Sem release ou publicação npm.
+**CI remoto para o commit de validação:** [run 46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569), **FAIL** somente no teste de paridade do job Node 22. Os demais jobs obrigatórios passaram; o release gate manual foi pulado. Sem release ou publicação npm.
 
 ## Próximas recomendações
 
 1. Melhorar variedade temporal e avaliar as heurísticas de QA com beats editoriais explicitamente marcados, sem enfraquecer os critérios existentes.
-2. Continuar a captura do incidente histórico de paridade apenas quando houver nova reprodução; usar o replay focado já existente.
+2. Manter a ocorrência de paridade aberta e instrumentada; usar o replay focado apenas sobre reproduções e evidências preservadas, sem tratar um resultado inconclusivo ou um CI verde isolado como resolução.
 3. Manter a homologação Doop limitada a recursos expostos pelo MCP oficial; resolver componentes, tokens, fontes ou CAS somente quando o fornecedor disponibilizar contratos documentados.
 4. Evoluir timeline e exportações como um fluxo integrado quando evidências do produto indicarem necessidade; nesta missão não se adicionou um segundo motor nem adapter específico.
+
+## Classificação final
+
+**PARCIAL.** A validação local de A/B, a chamada real do cliente MCP, o readback local do Bridge e a paridade da composição B em Node 24 passaram. O CI de Node 22 reproduziu a diferença de saída final; o replay focado em Node 24/FFmpeg 8 foi inconclusivo para aquele ambiente. M25 não declara resolução nem aprovação integral de CI. A ocorrência segue aberta e instrumentada.

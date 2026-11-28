@@ -1,7 +1,7 @@
 # Missão 25 — Validação integrada e maturidade funcional
 
 **Base:** `fbae624806e1869ae3ec3de4acc84ea9f779c264` (`main`, limpa e sincronizada com `origin/main`)
-**Estado final:** M25 executada e registrada; produções A/B e CLI/MCP validadas, com avisos heurísticos preservados.
+**Estado final:** M25 parcialmente concluída; produções A/B e integração local demonstradas, com avisos de QA preservados e divergência CLI/MCP reproduzida no CI Node 22, ainda sem causa raiz.
 **Escopo:** validar capacidades existentes com produções e interfaces reais, sem reabrir a causa do incidente CLI × MCP.
 
 ## Mapa do produto auditado
@@ -56,7 +56,7 @@
 2. Criar fixtures mínimas de validação sob `projects/mission-25/`, reaproveitando as duas composições aprovadas Herbário de Névoa: `story/story.html` em 9:16 e `video/promo.html` em 16:9. Ambas dividem os `totalFrames` em cinco cenas, permitindo novas versões de 15 s e 30 s sem editar os arquivos fonte ou refazer o master M6 de 10 s. **Concluído:** fontes/entradas foram derivadas e hasheadas; alterações de motion existem apenas nas cópias ignoradas em `out/m25-20261128-07/`.
 3. Usar o pipeline Motion para renderizar frames, montar MP4 e gerar QA/contact sheets. Criar trilha original sintetizada localmente para a produção vertical; registrar sua proveniência e hash. Não reutilizar áudio de outro projeto nem baixar assets. **Concluído:** A e B renderizadas; áudio sintético offline; QA técnico de mídia PASS.
 4. Reutilizar apenas evidências M6 e fixtures locais para Doop. Não chamar operações externas de escrita nem modificar canvases. **Concluído:** 6/6 importações, tokens locais e storyboard; plano de saída `DRY_RUN`, `remoteCalls=0`.
-5. Renderizar a composição institucional equivalente pela CLI e pelo MCP stdio oficial, comparar parâmetros, frames e artefatos sem alterar os critérios de igualdade. Se o incidente histórico não reaparecer, mantê-lo aberto e aguardando reprodução. **Concluído:** 900/900 frames idênticos, hash MP4 idêntico e fluxo de frames decodificados idêntico; incidente histórico continua aberto.
+5. Renderizar a composição institucional equivalente pela CLI e pelo MCP stdio oficial, comparar parâmetros, frames e artefatos sem alterar os critérios de igualdade. **Concluído:** 900/900 frames idênticos, hash MP4 idêntico e fluxo de frames decodificados idêntico neste host Node 24; a divergência foi depois reproduzida no CI Node 22 e permanece aberta, sem causa raiz.
 6. Inspecionar contact sheets e amostras de frames renderizados do MP4 final; executar QA programático para mídia, frames, áudio e integridade. Registrar falhas mesmo quando heurísticas passem. **Concluído:** os QA warnings de repetição/um frame de transição estão explicitamente preservados no relatório.
 7. Executar testes proporcionais (`test:changed -- --explain`, direcionados e grupos mínimos afetados), documentar limitações e correções. A suíte abrangente será validada pelo CI remoto, sem release/publicação. **Concluído ao fechar a missão:** execução proporcional local e CI abrangente remoto; sem release/publicação.
 
@@ -74,7 +74,7 @@
 - Matriz atualizada com resultados M25 e links para os artefatos.
 - Ambos os cenários audiovisuais produzidos por motores Motion e inspecionados visualmente.
 - Doop classificado de acordo com as operações realmente homologadas em M6 e suas limitações externas.
-- CLI/MCP exercitados em composição equivalente; incidente histórico permanece explicitamente aberto se não reproduzido.
-- Relatório [`M25_INTEGRATED_VALIDATION.md`](../reports/M25_INTEGRATED_VALIDATION.md), verificações proporcionais, CI remoto aprovado, commits atômicos em `main`, push e árvore limpa.
+- CLI/MCP exercitados em composição equivalente; a divergência foi reproduzida no job Node 22, mas segue aberta e sem causa raiz após replay focado inconclusivo em outro runtime.
+- Relatório [`M25_INTEGRATED_VALIDATION.md`](../reports/M25_INTEGRATED_VALIDATION.md), verificações proporcionais, commits atômicos em `main` e push; CI executado, mas o job Node 22 falhou na asserção de paridade. Node 20/24 e os demais jobs passaram.
 
-**Classificação:** capacidades locais A/B e execução CLI/MCP foram demonstradas. O controle de qualidade audiovisual permanece `PARTIAL` por avisos heurísticos preservados; Doop permanece `PARTIAL` pelas limitações externas documentadas em M6. A divergência histórica Node/FFmpeg segue aberta e aguardando reprodução; não houve nova investigação especulativa.
+**Classificação: PARCIAL.** Capacidades locais A/B e execução CLI/MCP foram demonstradas. O controle de qualidade audiovisual permanece `PARTIAL` por avisos heurísticos preservados; Doop permanece `PARTIAL` pelas limitações externas documentadas em M6. A divergência Node 22/FFmpeg 6 reapareceu e permanece aberta: o replay focado no host Node 24/FFmpeg 8 não a reproduziu e não identificou a causa. Não houve alteração de parâmetros, supressão de falhas ou retries para mascarar o resultado. Consulte a seção e evidências de CI no relatório M25.
