@@ -87,8 +87,30 @@ test("fluxo completo por CLI e por MCP: mesma timeline, mesmos quadros e mesmo v
     assert.equal(tm.captions.fontsDir, "../conf/fonts", "o MCP também corrige caminhos do config");
     assert.equal(tc.hash, tm.hash);
     const cmp = await R.compareRenders(`${dirs.cli}/reel.mp4`, `${dirs.mcp}/reel.mp4`);
-    // intermediates are deleted after each render: what survives says whether the audio chain or the composition diverged
-    const stages = await Promise.all(Object.values(dirs).map(async (d) => { const r = JSON.parse(await readFile(`${d}/reel.render.json`, "utf8")); return { dir: path.basename(d), voiceWav: await R.sha256File(`${d}/reel.voice.wav`), preview: await R.sha256File(`${d}/preview.mp4`), captions: await R.sha256File(`${d}/reel.captions.ass`), latency: r.voice.latency, loudness: r.voice.loudnessPass, truePeak: r.truePeak, ffmpeg: r.ffmpeg }; }));
+    // `--keep-work` preserves the segments so compact evidence can locate the first differing output.
+    const stages = await Promise.all(Object.values(dirs).map(async (d) => {
+      const report = JSON.parse(await readFile(`${d}/reel.render.json`, "utf8"));
+      const segmentNames = (await readdir(report.workDir))
+        .filter((name) => /^seg-\d+\.mp4$/.test(name))
+        .sort((a, b) => Number(a.match(/\d+/)[0]) - Number(b.match(/\d+/)[0]));
+      assert.ok(segmentNames.length > 0, `segments missing from ${report.workDir}`);
+      const segments = await Promise.all(segmentNames.map(async (name) => ({
+        name,
+        sha256: await R.sha256File(path.join(report.workDir, name)),
+      })));
+      return {
+        dir: path.basename(d),
+        voiceWav: await R.sha256File(`${d}/reel.voice.wav`),
+        preview: await R.sha256File(`${d}/preview.mp4`),
+        captions: await R.sha256File(`${d}/reel.captions.ass`),
+        segmentManifestSha256: await R.sha256File(path.join(report.workDir, "segments.txt")),
+        segments,
+        latency: report.voice.latency,
+        loudness: report.voice.loudnessPass,
+        truePeak: report.truePeak,
+        ffmpeg: report.ffmpeg,
+      };
+    }));
     const evidence = JSON.stringify({
       node: process.version,
       cpu: os.cpus()[0]?.model ?? null,
