@@ -1,6 +1,6 @@
 # Missão 25 — validação integrada e maturidade funcional
 
-**Resultado:** missão parcialmente concluída. As produções locais A/B e o caminho CLI/MCP em Node 24 foram demonstrados, mas o CI reproduziu divergências de saída final: paridade CLI × MCP em Node 22 e determinismo entre duas renderizações no job Node 22. A ocorrência continua aberta e sem causa raiz.
+**Resultado:** missão parcialmente concluída. As produções locais A/B e o caminho CLI/MCP em Node 24 foram demonstrados. Dois runs do CI reproduziram divergências de saída final: paridade CLI × MCP e determinismo same-machine, ambos sob Node 22. O run mais recente passou, mas não estabelece causa nem resolve a ocorrência intermitente, que continua aberta.
 **Base:** `fbae624806e1869ae3ec3de4acc84ea9f779c264` em `main`, limpa e sincronizada no início.
 **Execução final:** `m25-20261128-07`; runtimes locais Node 24.16.0, Python 3.14.5, FFmpeg 8.0.1 e Chromium 156.0.8078.4.
 **Escopo remoto Doop em M25:** zero operações remotas; utilizamos somente o readback local que veio do piloto autorizado da M6.
@@ -133,7 +133,7 @@ As cópias de preparação 01–06 foram iterações intermediárias descartadas
 - `test:quick` não foi repetido porque a seleção executou uma cobertura maior, incluindo suítes de QA, MCP, paridade, reel e áudio. `test:ci`, `test:py` completo, release gate, empacotamento e homologações externas não foram executados localmente. A validação ampla foi delegada ao CI da matriz Node 20/22/24 e jobs independentes existentes; nenhum pacote foi publicado.
 - As métricas locais foram preservadas em [validation-metrics.json](../../projects/mission-25/evidence/m25-20261128-07-validation-metrics.json). O diretório de masters e frames permanece ignorado pelo Git.
 
-**CI remoto:** o [run 46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569) falhou somente na paridade CLI × MCP no job Node 22; Node 20/24, Python, Skills/catálogo e determinismo passaram nesse run. O run posterior [46169762678](https://github.com/mateusarcedev/motion-studio/actions/runs/46169762678) passou nos jobs Node 20/22/24, Python e Skills/catálogo, mas falhou no determinismo da mesma máquina descrito acima. O release gate manual foi ignorado nos dois. Portanto, a validação remota abrangente da M25 **não está integralmente aprovada**. Sem release ou publicação npm.
+**CI remoto:** o [run 46168046569](https://github.com/mateusarcedev/motion-studio/actions/runs/46168046569) falhou na paridade CLI × MCP no job Node 22; Node 20/24, Python, Skills/catálogo e determinismo passaram. O run posterior [46169762678](https://github.com/mateusarcedev/motion-studio/actions/runs/46169762678) passou Node 20/22/24, Python e Skills/catálogo, mas falhou no determinismo same-machine. O run mais recente, [46182585210](https://github.com/mateusarcedev/motion-studio/actions/runs/46182585210), no commit documental `6819652`, passou nos jobs Node 20/22/24, Python, Skills/catálogo e determinismo. A etapa de anexar evidência de paridade foi ignorada porque o teste passou. O gate de release manual foi ignorado nos três runs. O resultado verde mais recente não apaga as divergências anteriores nem demonstra resolução; M25 permanece **PARCIAL**, com incidentes abertos. Sem release ou publicação npm.
 
 ## Próximas recomendações
 
