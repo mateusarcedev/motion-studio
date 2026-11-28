@@ -1,0 +1,108 @@
+{
+  "schema": "motion.m25.cli-mcp-parity-ci-evidence",
+  "schemaVersion": 1,
+  "run": {
+    "id": 46184829582,
+    "url": "https://github.com/mateusarcedev/motion-studio/actions/runs/46184829582",
+    "commit": "ffc6ca538ddec8be2d7c109446a46f3c851a69fc",
+    "job": "Testes (Node 22)",
+    "test": "tests/mcp_parity.test.mjs:63",
+    "result": "failure",
+    "suite": {
+      "passed": 381,
+      "failed": 1,
+      "skipped": 2,
+      "files": 35,
+      "runnerSeconds": 377.56,
+      "failingTestDurationSeconds": 46.73
+    }
+  },
+  "artifacts": [
+    {
+      "id": 15278723649,
+      "name": "mcp-parity-node22",
+      "sizeBytes": 70458188,
+      "sha256": "617d825bbb52ce8ddf9db0ceabe541409684932f0efb26b22f8852e68dd5a780",
+      "expiresAt": "2026-12-28T20:16:37Z"
+    },
+    {
+      "id": 15279307494,
+      "name": "mcp-parity-node22-diagnostics",
+      "sizeBytes": 10869,
+      "sha256": "e4c62c0ec90712c28bf71ddd5b05f873335806bd715fa6924825733b770421ff",
+      "expiresAt": "2026-12-28T20:16:50Z"
+    }
+  ],
+  "environment": {
+    "node": "v22.23.5",
+    "v8": "12.4.254.21-node.57",
+    "platform": "linux x64",
+    "kernel": "7.0.0-1018-aws",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "visibleCpus": 4,
+    "testConcurrency": 1,
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "chromium": null,
+    "chromiumNote": "The parity environment artifact did not record a Chromium version."
+  },
+  "inputsAndIntermediateStages": {
+    "inputSha256": "3e3df029a4ef4dbad5666e6a3f79ae0f1cabf468aebf2b40661eb3938c7b1e2b",
+    "cliTimelineHash": "d706cf2cf77540d7f506cbc2b52eb422b7264efde7c81fddbbd59aa01ddcbfe9",
+    "mcpTimelineHash": "d706cf2cf77540d7f506cbc2b52eb422b7264efde7c81fddbbd59aa01ddcbfe9",
+    "voiceWavSha256": "4a3bcef909b72826a2e7f6b448dde7ea05b6ae4380c92ff55efd415a836301d0",
+    "previewSha256": "5e3e12540632f124725d0060ad32dd9d2fe7b561e8b5360a51ddc84197a0576e",
+    "captionsAssSha256": "543ad567ba1a0c0b5bd1941106d158bf577c9a1a8e648d852f92b4bd6bfc527a",
+    "segments": [
+      "e017602e4f7fe4eac10b49cb961b832a3c22697ed036d6a05b91e552a2788c66",
+      "0a5e346169b9d2abefc048f7c8f47efa42bb87f9fd76dbf018d091852d1330e9",
+      "f6a1619591db3b6017a9b0fae5fcf6020c0d5cf5378c5264febdd235c34cb51c"
+    ],
+    "segmentsTextDifference": "Only workspace-specific absolute paths differ."
+  },
+  "finalComparison": {
+    "firstDivergentStage": "final composition",
+    "status": "different",
+    "different": ["video.decoded", "video.packets", "container"],
+    "cli": {
+      "mp4Sha256": "280f3345c8586ba5fcb235c4f812f4bc3aabe5d0369597167d3be49a561694a0",
+      "videoDecodedSha256": "3f488e55be49084ddc10977653e4b4f51665393d358bc268121a9344d9313a2e",
+      "videoPacketsSha256": "9f54c69ffc7da9ce19c9f0d6442b150491f629b7e7038437feb142ae5b458a53"
+    },
+    "mcp": {
+      "mp4Sha256": "97b607bb476566d4f8b03e26581e28a8977ec9ef984c90856ef11bf10e0d12e0",
+      "videoDecodedSha256": "583ba61ea52105ec30674e07676079092efe99683eb8a0249c1768a002a71dac",
+      "videoPacketsSha256": "254e39693ed8545b0b8934b56edc9c078579bb2108fe9416ffb0f1c65aaa5de7"
+    },
+    "audioDecodedSha256": "6f3b78d63b9a1d44f33b63c2208ca62b0b1e8bd7651bd847cdad421999d2bbc5",
+    "audioPacketsSha256": "7b49f2181ce8a8cc5854c5cdee44dc45c1673755fcab32ea4cc95f2a7fffc5b7",
+    "audioIdentical": true,
+    "normalizedFinalFfmpegArguments": "Identical except workspace and temporary output paths."
+  },
+  "crossRunObservation": {
+    "node22Run46168046569": "The same two MP4 hashes were assigned CLI=280f… and MCP=97b… in this run.",
+    "node20Run46183515296": "The same two MP4 hashes were assigned CLI=97b… and MCP=280f… in this run.",
+    "causalInterpretation": "None; the assignment pattern does not identify the responsible layer."
+  },
+  "focusedReplay": {
+    "runtime": "Node v24.16.0 / FFmpeg 8.0.1-3ubuntu2",
+    "sourceDirectories": ["cli", "mcp"],
+    "runsPerSource": 2,
+    "allFourReplayMp4Sha256": "67e573796ed246a09c8ed7526cdf6a9d0ad7e9f72f7c3957411c6539660bb3d4",
+    "withinSourceStreamsAndContainersIdentical": true,
+    "inputsUnchanged": true,
+    "classification": "INCONCLUSIVE",
+    "reason": "The CI difference did not reproduce under the different local runtime."
+  },
+  "localEvidence": {
+    "artifactCopy": "projects/mission-25/out/m25-20261128-07-node22-ci-parity-46184829582/",
+    "artifactChecksums": "projects/mission-25/out/m25-20261128-07-node22-ci-parity-46184829582.sha256",
+    "replayCliReport": "projects/mission-25/out/m25-20261128-07-node22-ci-replay-46184829582-cli/determinism-final-Ere9Vo/report.json",
+    "replayCliReportSha256": "d9b2cb0a87dbfc75e97c5bc36015f679650e7488d4989962fceb22afe1d93b6d",
+    "replayMcpReport": "projects/mission-25/out/m25-20261128-07-node22-ci-replay-46184829582-mcp/determinism-final-LUBGxw/report.json",
+    "replayMcpReportSha256": "b6a7f7a2bba1a809b9c4d9a31fa06761c27247ad6d4c8ea2e46c3bcc80f468dd",
+    "ciParityReportSha256": "103af24eb113edee3c690245a2a029f7e83df85ed26e69779d203941ebe574ef",
+    "ciEnvironmentSha256": "0b35744dfcb7e80e9c6ee1aec373969c40fd183ec5a2231a8a119f7e21cfa18a",
+    "ciFfmpegCommandLogSha256": "b3b7efdf006e481378332b668f83bd3e7c8a5d32edd5e49576be3d910492a14c"
+  },
+  "rootCause": "unknown"
+}
