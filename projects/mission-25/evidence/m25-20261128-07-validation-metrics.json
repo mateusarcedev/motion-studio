@@ -1,0 +1,76 @@
+{
+  "runId": "m25-20261128-07",
+  "capturedAtUtc": "2026-11-28",
+  "selection": {
+    "command": "npm run test:changed -- --explain",
+    "selectedNodeFiles": 37,
+    "nodePassed": 391,
+    "nodeFailed": 0,
+    "nodeDurationMs": 410898,
+    "preparationMs": 9469,
+    "aggregateCommandStatus": "FAIL",
+    "aggregateExitCode": 1,
+    "aggregateBlocker": "Local pytest was absent at invocation; documentation whitespace warning was corrected after invocation. No rerun of the broad selection was performed.",
+    "postSetupPythonTarget": {
+      "file": "packages/motion-skills/skills/media-use/audio/scripts/lib/gemini-auth_test.py",
+      "status": "PASS",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 165,
+      "pytestVersion": "8.4.2"
+    },
+    "instrumentation": {
+      "processes": 3592,
+      "renders": 2069,
+      "chromiumStarts": 47,
+      "ffmpegRuns": 3066,
+      "ffprobeRuns": 223,
+      "pythonRuns": 74,
+      "mcpSubprocesses": 15,
+      "fixturesPrepared": 290
+    },
+    "peakWorkerRssKB": 219776,
+    "slowestFiles": [
+      {
+        "file": "tests/reel_editor.test.mjs",
+        "durationMs": 261648.744811
+      },
+      {
+        "file": "tests/mcp_parity.test.mjs",
+        "durationMs": 175406.077948
+      },
+      {
+        "file": "tests/reel_voice2.test.mjs",
+        "durationMs": 171801.859327
+      },
+      {
+        "file": "tests/reel_captions2.test.mjs",
+        "durationMs": 156557.563886
+      },
+      {
+        "file": "tests/installer.test.mjs",
+        "durationMs": 75066.037346
+      }
+    ]
+  },
+  "runtime": {
+    "node": "v24.16.0",
+    "python": "3.14.5",
+    "ffmpeg": "8.0.1",
+    "chromium": "156.0.8078.4"
+  },
+  "artifacts": {
+    "generatedMedia": "projects/mission-25/out/m25-20261128-07/ (ignored by Git)",
+    "checks": {
+      "vertical": {
+        "technicalMediaQA": "15/15 PASS",
+        "frameQA": "WARN"
+      },
+      "institutional": {
+        "technicalMediaQA": "10/10 PASS",
+        "frameQA": "WARN"
+      }
+    }
+  }
+}

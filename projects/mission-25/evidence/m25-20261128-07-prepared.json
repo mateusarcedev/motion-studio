@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "runId": "m25-20261128-07",
+  "preparedAt": "2026-11-28T16:36:16.551Z",
+  "repositoryHead": "fbae624806e1869ae3ec3de4acc84ea9f779c264",
+  "runRoot": "projects/mission-25/out/m25-20261128-07",
+  "inputs": [
+    {
+      "id": "verticalStory",
+      "sourcePath": "projects/m6-herbario-de-nevoa/story/story.html",
+      "sha256": "cef4af8740c7716a43f41d5b597b218aed4be61a93fc064110946c34f4f3c876"
+    },
+    {
+      "id": "institutionalFilm",
+      "sourcePath": "projects/m6-herbario-de-nevoa/video/promo.html",
+      "sha256": "0f5d8ce7fbdc2456289de403d40f076d52052dfe076256ed2f92c0d7e12637fa"
+    },
+    {
+      "id": "brandTokens",
+      "sourcePath": "projects/m6-herbario-de-nevoa/brand/tokens.json",
+      "sha256": "4f9b5040e5683d968a5486ef1d9fc07846869019330af15bbaf13374b2e20010"
+    },
+    {
+      "id": "doopReadback",
+      "sourcePath": "projects/m6-herbario-de-nevoa/evidence/doop-lab/doop-frames-readback.json",
+      "sha256": "cb639d3c25521aa1f5c3fc146395d8248ab7388835dc928a94d4b434b1080dae"
+    }
+  ],
+  "derivatives": {
+    "verticalHtml": {
+      "path": "projects/mission-25/out/m25-20261128-07/source/vertical-story.html",
+      "sha256": "e99852be6edc82715485732cdb3913c3f1ff3a61290822f37f4ce1845a578e8e",
+      "durationSec": 15,
+      "fps": 30,
+      "frames": 450,
+      "width": 1080,
+      "height": 1920,
+      "seed": 23,
+      "motionReview": "M25 derivative-only sequential editorial scene transitions (max 12 frames): canvas background interpolates between scene colors, text changes in sequence without overlap, and the illustration receives 12×18-pixel drift with 1.2-degree rotation."
+    },
+    "institutionalHtml": {
+      "path": "projects/mission-25/out/m25-20261128-07/source/institutional-film.html",
+      "sha256": "70e1106554c5b8f6805fe50ccea044e1f237285ab1a1d8153cd69fede53d136f",
+      "durationSec": 30,
+      "fps": 30,
+      "frames": 900,
+      "width": 1280,
+      "height": 720,
+      "seed": 23,
+      "motionReview": "M25 derivative-only sequential editorial scene transitions (max 12 frames): title copy enters after the scene handoff, without overlapping adjacent titles; illustration receives 9×14-pixel drift with one-degree rotation."
+    },
+    "originalAudio": {
+      "path": "projects/mission-25/out/m25-20261128-07/audio/herbario-original.wav",
+      "sha256": "9b0252f889f1cd3e6d91fa583d12924c29d5c8f08cfdf88e9f2bc71c6a51257f",
+      "generatedBy": "projects/mission-25/generate_original_audio.py",
+      "provenance": "Deterministic additive synthesis; no samples, network, paid model, or third-party audio."
+    }
+  },
+  "note": "Only derivative sources and assets were written to the ignored M25 out directory; M6 sources and masters remain unchanged."
+}
