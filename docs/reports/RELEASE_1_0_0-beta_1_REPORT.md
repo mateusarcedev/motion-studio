@@ -59,4 +59,6 @@ Um diretório temporário limpo recebeu os quatro tarballs candidatos, executou 
 
 ## CI remoto
 
-O CI para Node 20, 22 e 24 será vinculado aqui após o push do commit desta preparação. A validação local de Node 20/22 não foi possível porque esses runtimes não estão instalados neste host.
+O commit dos pacotes e da preparação (`b4f0e50aff99faa89c000b1fde0629e931e91dba`) passou no [GitHub Actions run 46200280653](https://github.com/mateusarcedev/motion-studio/actions/runs/46200280653): testes Node 20, 22 e 24, testes Python independentes, Skills/catálogo e determinismo concluíram com sucesso. O job de release manual foi ignorado, sem publicação.
+
+A validação local de Node 20/22 não foi possível porque esses runtimes não estão instalados neste host; a matriz remota cobre ambos. O run verde não fecha os incidentes históricos de determinismo/paridade, que continuam abertos e instrumentados.
