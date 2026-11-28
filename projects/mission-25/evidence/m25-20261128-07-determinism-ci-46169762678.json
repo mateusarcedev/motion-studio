@@ -1,0 +1,85 @@
+{
+  "schema": "motion.m25.determinism-ci-evidence",
+  "schemaVersion": 1,
+  "run": {
+    "id": 46169762678,
+    "url": "https://github.com/mateusarcedev/motion-studio/actions/runs/46169762678",
+    "commit": "b212e9d3d6d987653899df3c1322d367a765d084",
+    "job": "Determinismo (mesma máquina)",
+    "jobStatus": "failure"
+  },
+  "artifact": {
+    "id": 15273277277,
+    "name": "determinism-intermediates",
+    "sizeBytes": 66766275,
+    "sha256": "17747b262931df1f4f88603ae11fc273d2ffb1a2c7b411ffa4ea6fe4f9a2c61f",
+    "expiresAt": "2026-12-28T17:19:41Z"
+  },
+  "environment": {
+    "node": "v22.23.5",
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "chromium": "156.0.8078.4",
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "visibleCpus": 4,
+    "concurrency": 1
+  },
+  "result": {
+    "ok": false,
+    "uniqueWorkspaces": true,
+    "firstDiff": "final",
+    "sameAcrossBothRuns": [
+      "segment:seg-001.mp4",
+      "segment:seg-002.mp4",
+      "segment:seg-003.mp4",
+      "card:c1-0-7b931f5b0264d57d.png",
+      "caption:ass",
+      "caption:srt",
+      "caption:words.srt",
+      "caption:json",
+      "voice"
+    ],
+    "finalVideoFrames": {
+      "total": 183,
+      "differentIndices": [74, 77, 78, 79],
+      "psnrDb": {
+        "74": 107.04,
+        "77": 106.07,
+        "78": 104.03,
+        "79": 104.03
+      }
+    },
+    "videoDecodedSha256": {
+      "a": "80499762ddbb641870eeaac321674d013ca4bfba53422cd91191706c6275298c",
+      "b": "de25e5d1f7b20d9b41acdf031be49bdfe991ddc9617e2ad7f17c2895ee1af2cf"
+    },
+    "videoPacketsSha256": {
+      "a": "bfe590be119c9b37b82abbe87e9dff43debcae490d7cd27cce2da49ed3104d17",
+      "b": "6354138a5e1e85d2d7294196fcaaf59d4dae9038f359746f925ec1505fd35ab8"
+    },
+    "audioDecodedAndPacketsIdentical": true,
+    "containerSha256": {
+      "a": "f94e961fdd4c635bae464e4b43678e0acb16cd31b3ed3f4b41aa0a112ac16af7",
+      "b": "26ea6abdad9845aca1e72e6789610337cdab7f1a9892b73abfb0d269c4df4b47"
+    },
+    "rootCause": "unknown"
+  },
+  "focusedReplay": {
+    "runtime": "Node v24.16.0 / FFmpeg 8.0.1-3ubuntu2",
+    "sourceDirectories": ["a", "b"],
+    "runsPerSource": 2,
+    "allFourReplayMp4Sha256": "8571f77d5288dba168bd000656e9bf6c6e6e0b8c2b735eec2a2a97586caca1b2",
+    "withinSourceStreamsAndContainersIdentical": true,
+    "inputsUnchanged": true,
+    "classification": "INCONCLUSIVE",
+    "reason": "the CI difference was not reproduced with a different Node/FFmpeg environment"
+  },
+  "localEvidence": {
+    "ciArtifactCopy": "projects/mission-25/out/m25-20261128-07-determinism-ci-46169762678/",
+    "replayReportA": "projects/mission-25/out/m25-20261128-07-determinism-replay-node22-artifact-a/determinism-final-VjFRkS/report.json",
+    "replayReportASha256": "9265a242f83a4a1d625d548f669736cb9f93277050cd7854216acbcca077ec78",
+    "replayReportB": "projects/mission-25/out/m25-20261128-07-determinism-replay-node22-artifact-b/determinism-final-JcnghP/report.json",
+    "replayReportBSha256": "c96b5e2b772a12aa28d7471b62f4eed48566f4b330e8233ff4191ea62e508742",
+    "ciReportSha256": "eea6eb8e1fe145d7f3b837394766bd40bd273d13402c01f4451fce76faf5ef41",
+    "ciFfmpegCommandLogSha256": "4a1cfd4f3a30308e020ceb1759ce2edc290ea9c07855a03dd2c27b84d4a8cb29"
+  }
+}

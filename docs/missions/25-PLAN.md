@@ -1,7 +1,7 @@
 # Missão 25 — Validação integrada e maturidade funcional
 
 **Base:** `fbae624806e1869ae3ec3de4acc84ea9f779c264` (`main`, limpa e sincronizada com `origin/main`)
-**Estado final:** M25 parcialmente concluída; produções A/B e integração local demonstradas, com avisos de QA preservados e divergência CLI/MCP reproduzida no CI Node 22, ainda sem causa raiz.
+**Estado final:** M25 parcialmente concluída; produções A/B e integração local demonstradas, com avisos de QA preservados e divergências CI em paridade CLI/MCP e determinismo same-machine, ainda sem causa raiz.
 **Escopo:** validar capacidades existentes com produções e interfaces reais, sem reabrir a causa do incidente CLI × MCP.
 
 ## Mapa do produto auditado
@@ -74,7 +74,7 @@
 - Matriz atualizada com resultados M25 e links para os artefatos.
 - Ambos os cenários audiovisuais produzidos por motores Motion e inspecionados visualmente.
 - Doop classificado de acordo com as operações realmente homologadas em M6 e suas limitações externas.
-- CLI/MCP exercitados em composição equivalente; a divergência foi reproduzida no job Node 22, mas segue aberta e sem causa raiz após replay focado inconclusivo em outro runtime.
-- Relatório [`M25_INTEGRATED_VALIDATION.md`](../reports/M25_INTEGRATED_VALIDATION.md), verificações proporcionais, commits atômicos em `main` e push; CI executado, mas o job Node 22 falhou na asserção de paridade. Node 20/24 e os demais jobs passaram.
+- CLI/MCP exercitados em composição equivalente; a divergência foi reproduzida no job Node 22 e segue aberta sem causa raiz após replay focado inconclusivo em outro runtime. Um run posterior também falhou no determinismo same-machine, com quatro frames finais divergentes apesar dos intermediários iguais; o replay em ambiente diferente permaneceu inconclusivo.
+- Relatório [`M25_INTEGRATED_VALIDATION.md`](../reports/M25_INTEGRATED_VALIDATION.md), verificações proporcionais, commits atômicos em `main` e push; os runs remotos reproduziram falha de paridade CLI × MCP e falha do determinismo same-machine em execuções distintas. Node 20/22/24, Python e Skills passaram no segundo run; o gate de determinismo falhou. A validação abrangente da M25 não está integralmente aprovada.
 
-**Classificação: PARCIAL.** Capacidades locais A/B e execução CLI/MCP foram demonstradas. O controle de qualidade audiovisual permanece `PARTIAL` por avisos heurísticos preservados; Doop permanece `PARTIAL` pelas limitações externas documentadas em M6. A divergência Node 22/FFmpeg 6 reapareceu e permanece aberta: o replay focado no host Node 24/FFmpeg 8 não a reproduziu e não identificou a causa. Não houve alteração de parâmetros, supressão de falhas ou retries para mascarar o resultado. Consulte a seção e evidências de CI no relatório M25.
+**Classificação: PARCIAL.** Capacidades locais A/B e execução CLI/MCP foram demonstradas. O controle de qualidade audiovisual permanece `PARTIAL` por avisos heurísticos preservados; Doop permanece `PARTIAL` pelas limitações externas documentadas em M6. As divergências Node 22/FFmpeg 6 em CLI/MCP e no gate same-machine permanecem abertas: o replay focado no host Node 24/FFmpeg 8 não as reproduziu e não identificou a causa. Não houve alteração de parâmetros, supressão de falhas ou retries para mascarar os resultados. Consulte a seção e evidências de CI no relatório M25.
