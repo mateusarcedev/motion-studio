@@ -37,6 +37,16 @@ Os relatórios históricos identificam FFmpeg `6.1.1-3ubuntu5`, 183 quadros a 30
 
 O replay focado de M24A foi executado duas vezes de forma independente para cada origem CLI/MCP, sob Node 20.20.2 e FFmpeg 6.1.1. Os dois lados e as duas origens produziram o mesmo SHA-256 de saída `367558142379ea9a7d30d60920a3da3ac391f1cb1ce9f0b3544970420d56c11e`; os hashes das entradas ficaram inalterados. O resultado **não** é igual a nenhum dos dois MP4s históricos: comparado com cada original, o vídeo decodificado e os pacotes de vídeo diferem, embora o áudio continue igual. A mesma reprodução foi feita com os artefatos montados em `/artifacts` e no caminho absoluto original de GitHub Actions; o resultado foi o mesmo. Portanto, o replay é estável, mas não reconstitui a execução que falhou e não prova uma correção.
 
+A matriz instrumentada de [46115140711](https://github.com/mateusarcedev/motion-studio/actions/runs/46115140711) aprovou CLI × MCP em Node 20/22/24, mas revelou saídas de conteúdo diferentes entre os runtimes. Os artefatos [Node 20 — 15251154565](https://github.com/mateusarcedev/motion-studio/actions/runs/46115140711/artifacts/15251154565), [Node 22 — 15251592183](https://github.com/mateusarcedev/motion-studio/actions/runs/46115140711/artifacts/15251592183) e [Node 24 — 15251362410](https://github.com/mateusarcedev/motion-studio/actions/runs/46115140711/artifacts/15251362410) confirmam:
+
+| Runtime/ambiente | SHA-256 do contêiner | Vídeo decodificado | Pacotes de vídeo | Preview | Resultado CLI × MCP |
+|---|---|---|---|---|---|
+| Node 20.20.2 · Xeon 6975P-C · kernel AWS `7.0.0-1018` | `280f3345c8586ba5fcb235c4f812f4bc3aabe5d0369597167d3be49a561694a0` | `3f488e55be49084ddc10977653e4b4f51665393d358bc268121a9344d9313a2e` | `9f54c69ffc7da9ce19c9f0d6442b150491f629b7e7038437feb142ae5b458a53` | `5e3e12540632f124725d0060ad32dd9d2fe7b561e8b5360a51ddc84197a0576e` | idênticos |
+| Node 22.23.5 · AMD EPYC 7763 · kernel Azure `7.0.0-1020` | `473a6718cf10774fe6fdb715074ffaeb75175d14b7cf61d1dd237a13fa1bb30a` | `374a776d4496c8367ff16508f689498d06e78d8c37ae4a58717fe979646d092a` | `e1c4a0a7c9f12ec34b09ccf94f854a1f23e7a983ff0c858ddeb9b5b3430426b1` | `05e7fe57b662abbd5b1033e1eefdda3eb8cdbb237763049eab89e816725aa954` | idênticos |
+| Node 24.22.3 · Xeon 6975P-C · kernel AWS `7.0.0-1018` | igual a Node 20 | igual a Node 20 | igual a Node 20 | igual a Node 20 | idênticos |
+
+Input SHA-256 (`3e3df029…`), timeline (`d706cf2c…`), WAV de voz (`4a3bcef9…`), captions (`543ad567…`) e áudio final (`6f3b78d6…`) são iguais nos três jobs. O build output completo do FFmpeg é idêntico nos três, assim como argv normalizado das quatro composições finais. Node 20/24 usaram Intel/AWS e Node 22 usou AMD/Azure; logo a diferença entre Node 22 e os outros runtimes está confundida com kernel/arquitetura de runner. Os relatórios desta execução ainda não tinham hashes de cada `seg-*.mp4`, por isso não localizam se essa diferença começa nos segmentos ou na composição final. O teste foi ampliado para registrar esses hashes no próximo CI. Esta observação não explica a divergência CLI × MCP histórica, pois dentro de cada runtime ambos os lados passaram com igualdade exata.
+
 Hipóteses e evidência disponível:
 
 - **Entradas, fontes e assets:** artefatos históricos confirmam igualdade das entradas, timeline, fonte Inter, WAV, captions e segmentos CLI/MCP. Isso desloca a primeira diferença observável para a composição final, sem explicar a divergência dentro dela.
@@ -49,6 +59,12 @@ Hipóteses e evidência disponível:
 O teste `tests/mcp_parity.test.mjs` agora pode, quando `MOTION_MCP_PARITY_CAPTURE_FFMPEG=1`, registrar cada chamada FFmpeg, argumentos, diretório atual e ambiente (Node/V8, sistema/CPU, concorrência e saída completa de `ffmpeg -version`). O CI Node configura essa coleta, e publica a pasta diagnóstica em caso de falha. O workflow manual de replay aceita Node 20/22/24, executa todas as rodadas solicitadas sem mascarar falhas e copia os dados de cada rodada malsucedida antes de continuar. A instrumentação melhora o próximo diagnóstico; **não corrige a causa nem enfraquece o teste exato**.
 
 A execução focada [46114263098](https://github.com/mateusarcedev/motion-studio/actions/runs/46114263098) rodou o caso três vezes em Node 20; cada rodada passou 1/1, total 3/3, sem divergência. O runner reportou AMD EPYC 9V74 (quatro CPUs) e FFmpeg 6.1.1-3ubuntu5. Como a versão então publicada do workflow só retinha artefatos quando havia falha, essa execução verde não preservou as linhas FFmpeg; por isso a retenção compacta foi ampliada também aos sucessos no commit posterior de instrumentação.
+
+Depois da ampliação, a execução [46115154691](https://github.com/mateusarcedev/motion-studio/actions/runs/46115154691) passou 1/1 em Node `v20.20.2`, V8 `11.3.244.8-node.38`, Ubuntu kernel `7.0.0-1018-aws`, Intel Xeon 6975P-C (4 vCPUs), concorrência 1 e FFmpeg `6.1.1-3ubuntu5`. Isso corresponde ao Node, modelo de CPU, quantidade de CPUs e versão FFmpeg registrados nos runs 46106703492/46108296635. O [artefato compacto 15251620960](https://github.com/mateusarcedev/motion-studio/actions/runs/46115154691/artifacts/15251620960) foi preservado por 30 dias; tamanho 10.498 bytes, SHA-256 do arquivo do artifact `3a4c0dedd8cf7441dda009b28306d0ca196981434a5fd319408085cd2862e466`.
+
+No replay instrumentado foram capturadas 436 invocações FFmpeg. As quatro chamadas de concatenação final (preview/final por CLI/MCP) têm argv normalizado idêntico nos pares CLI/MCP. O comando final registrado usa AAC 192 kbit/s/48 kHz/estéreo e libx264 high, yuv420p, preset medium, CRF 18, GOP 60, BT.709, 183 quadros, 30 fps CFR, quatro threads e flags bitexact. O input tem SHA-256 `3e3df029a4ef4dbad5666e6a3f79ae0f1cabf468aebf2b40661eb3938c7b1e2b`, igual ao dos dois artefatos históricos; o hash de timeline também é igual (`d706cf2cf77540d7f506cbc2b52eb422b7264efde7c81fddbbd59aa01ddcbfe9`).
+
+O vídeo decodificado e os pacotes de vídeo do replay atual têm os mesmos hashes do antigo resultado MCP (`3f488e55…` e `9f54c69f…`); seu hash de contêiner também coincide com aquele MCP (`280f3345…`). Isso diverge do resultado CLI histórico (`583ba61e…`, `254e3969…`, `97b607bb…`). O áudio atual permanece igual ao histórico nos dois lados. Assim, a observação agora isolada é: a reprodução do CLI/MCP na mesma classe de máquina reproduziu o valor MCP estável e não a saída CLI discrepante antiga; os argv e build configuration do erro histórico não foram retidos. A causa permanece inconclusiva e nenhum patch de render foi feito.
 
 ### Veredito da paridade
 
@@ -78,13 +94,29 @@ Os comandos `test:quick`, `test:unit`, `test:changed`, `test:integration`, `test
 
 `npm run test:changed -- --explain --dry-run` foi executado sobre o diff então composto por 18 caminhos e selecionou os 126 testes executáveis porque a alteração em workflows e no seletor é infraestrutura compartilhada. O modo `--dry-run` não iniciou testes. Nenhuma suíte completa local foi executada. A suíte integral abrangente fica no CI remoto.
 
-As medições locais deste escopo não são uma comparação de suíte completa com o baseline M24B. O grupo restaurado, que antes estava bloqueado e portanto não tinha duração executável anterior, passou em 11,62 s no runner Python oficial. O replay independente de paridade levou 66,16 s e 78,36 s nas duas reproduções anteriores já documentadas, ambas aprovadas em outro hardware. M24B permanece historicamente parcial no seu ponto de encerramento; os acompanhamentos desta missão registram o desbloqueio posterior sem reescrever a medição histórica.
+As medições locais deste escopo não são uma comparação de suíte completa com o baseline M24B. O grupo restaurado, que antes estava bloqueado e portanto não tinha duração executável anterior, passou em 11,62 s no runner Python oficial. O replay independente de paridade levou 66,16 s e 78,36 s nas duas reproduções locais anteriores, ambas aprovadas em hardware diferente do CI. M24B permanece historicamente parcial no seu ponto de encerramento; os acompanhamentos desta missão registram o desbloqueio posterior sem reescrever a medição histórica.
 
 O release gate não foi executado porque seus pré-requisitos locais não estavam satisfeitos: só Node 24 está instalado por asdf (Node 20/22 não estão disponíveis) e `npm whoami --registry=https://registry.npmjs.org/` retornou HTTP 401. O workflow também gera quatro tarballs em `dist/packages`, onde já existem artefatos 1.1.1, e sobrescreve o relatório padrão; esses arquivos foram preservados. A matriz de versões será verificada no CI final. Não houve `npm pack`, publicação, tag ou distribuição.
 
 ## Commits, CI e riscos
 
-**Commits e CI:** os commits `f4d1a8b`, `adf38e8`, `fbd36f5` e `1b99fe0` foram enviados para `main`. O run abrangente [46114253010](https://github.com/mateusarcedev/motion-studio/actions/runs/46114253010), no SHA `1b99fe0bc3f3a9dc6cd13bf58ae4ff6a3114d3e9`, ainda estava em execução no momento desta versão do relatório; o resultado final do CI e os commits de retenção compacta serão acrescentados após sua conclusão.
+**Validação CI no primeiro push:** o run abrangente [46114253010](https://github.com/mateusarcedev/motion-studio/actions/runs/46114253010), SHA `1b99fe0bc3f3a9dc6cd13bf58ae4ff6a3114d3e9`, passou em todos os jobs executáveis. Node 20/22/24 passaram cada qual 382 testes centrais, com zero falhas e os dois skips já previstos; os quatro contratos Python de matriz passaram 61 casos em cada Node. Python independente passou 208 casos sem falhas/skips; Skills/catálogo e determinismo passaram; release gate foi ignorado.
+
+**Validação da retenção compacta:** o segundo CI [46115140711](https://github.com/mateusarcedev/motion-studio/actions/runs/46115140711), SHA `646baa4ea7fa4b7199b68069cd3b335d719886ec`, também passou em Node 20/22/24, Python independente e matriz, Skills/catálogo e determinismo. Os testes Node centrais passaram 382/384 por runtime, com zero falhas e dois skips preexistentes; Python independente passou 208 casos. O release gate foi ignorado. O CI final com hashes por segmento ainda está pendente.
+
+Medições instrumentadas de CI no baseline M24B (run `46105820880`) e nos dois runs M24C antes de coletar hashes por segmento:
+
+| Job | Baseline M24B | M24C `46114253010` | M24C `46115140711` |
+|---|---:|---:|---:|
+| Node 20: suíte JS instrumentada | 356,52 s | 491,93 s (+38,0%) | 378,03 s (+6,0%) |
+| Node 22: suíte JS instrumentada | 366,53 s | 368,61 s (+0,6%) | 525,56 s (+43,5%) |
+| Node 24: suíte JS instrumentada | 364,06 s | 482,56 s (+32,5%) | 374,45 s (+2,9%) |
+| Python independente | 94,23 s / 184 casos | 98,89 s / 208 casos | 102,67 s / 208 casos |
+| Skills Node | 193,30 s | 198,07 s (+2,5%) | 205,94 s (+6,5%) |
+
+Os principais arquivos lentos continuam `reel_voice2.test.mjs`, `mcp_parity.test.mjs` e `reel_editor.test.mjs`. No segundo CI M24C, Node 22 levou 71,1 s, 64,4 s e 62,7 s, enquanto Node 20/24 levaram aproximadamente 48 s, 46 s e 44 s. A versão lenta mudou entre os dois runs M24C: no primeiro foram Node 20/24; no segundo, Node 22. O número de processos instrumentados permaneceu 3.719 por matriz, e o RSS máximo ficou perto de 200–230 MB. Os runners têm hardware/kernel variáveis e métricas agregadas não permitem atribuir essa oscilação a uma alteração de código. Não afirmamos otimização da suíte: os runs completos levaram cerca de 9min18s e 9min59s, ante 7min38s no baseline, com os jobs de Node como maior fonte de variação.
+
+O primeiro CI usou a coleta FFmpeg preliminar e não publicou dados compactos quando a paridade passou. Os commits `972d9d0` e `646baa4` preservam relatório/hash, ambiente e argv em artefato compacto também nos sucessos. A execução focada confirmou o upload. O teste agora também enumera segmentos finais mantidos por `--keep-work` e registra SHA-256 por segmento para comparação entre runtimes; o próximo CI irá validar essa extensão e identificar sua primeira etapa divergente, se houver.
 
 Riscos/pedências:
 

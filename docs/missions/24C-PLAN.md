@@ -14,11 +14,12 @@
 - [x] Restaurar os scripts válidos a partir do upstream identificado e executar os dois contratos em modo offline, sem stubs.
 - [x] Reclassificar os testes no catálogo e validar descoberta/classificação; Jianying continua manual.
 - [ ] Identificar uma causa reproduzível da paridade, corrigir o motor e adicionar regressão ligada a essa causa.
-- [x] Ampliar a captura de ambiente/argv FFmpeg para futuras falhas sem alterar critérios ou outputs do render.
+- [x] Ampliar a captura de ambiente/argv FFmpeg e preservar relatórios compactos de sucesso/falha, sem alterar outputs do render.
 - [x] Executar verificações locais proporcionais: testes Python direcionados, catálogo/seletor, integridade de Skills, sintaxe, diff e inspeção de seleção; sem suíte completa local.
 - [x] Avaliar o release gate; não executar: Node 20/22 não estão instalados localmente, `npm whoami` retornou HTTP 401 e o gate modifica tarballs e relatório pré-existentes em `dist/packages`/`docs/reports`.
-- [x] Executar replay focado pós-push em Node 20: três rodadas passaram sem divergência; isso não resolve a causa. O CI abrangente do primeiro push estava em execução e a revisão de retenção compacta ainda aguarda novo CI.
-- [ ] Acompanhar o CI abrangente no HEAD final e registrar runs, artefatos, tempos e commits no relatório.
+- [x] Executar replay focado pós-push em Node 20: 3/3 rodadas passaram e uma reprodução no Xeon do CI passou com artefato preservado; nenhum resultado resolve a causa.
+- [x] Comparar a matriz Node 20/22/24: CLI/MCP são iguais dentro de cada runtime, mas Node 22 gerou hash diferente de Node 20/24; runtime está confundido com arquitetura/kernel. Adicionar hashes por segmento ao diagnóstico para localizar a primeira diferença na próxima matriz.
+- [ ] Acompanhar o CI abrangente no HEAD final e registrar hashes por segmento, runs, artefatos, tempos e commits no relatório.
 - [ ] Confirmar `main` limpa e sincronizada com `origin/main`.
 
 ## Limites preservados
