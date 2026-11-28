@@ -1,14 +1,11 @@
 # @technomanceer/motion-studio
 
-Instalador oficial do MOTION Studio.
+Instalador do Motion Studio. Depois de publicada a beta:
 
 ```bash
-npx @technomanceer/motion-studio init
+npx @technomanceer/motion-studio@beta init --with-package-json
 ```
 
-Instala localmente (nunca global) o CLI, o Core e as 11 Skills oficiais, integra aos agentes
-detectados (Claude Code, Codex, Gemini CLI, OpenCode, GitHub Copilot) e roda o diagnóstico dos motores.
-É idempotente e não sobrescreve arquivos existentes. Todos os comandos do CLI também funcionam:
-`npx @technomanceer/motion-studio doctor`.
+Execute na pasta do projeto. O instalador adiciona localmente o CLI, o Core e o catálogo público de Skills, cria a estrutura inicial do Motion e roda o diagnóstico. Com um `package.json` existente, remova `--with-package-json`.
 
-Documentação completa: <https://github.com/mateusarcedev/motion-studio/blob/main/docs/INSTALLATION.md>
+O instalador não instala o agente de IA, não configura o servidor MCP e não instala Python, FFmpeg nem componentes do sistema. Para começar e resolver pré-requisitos, consulte o [guia de instalação](https://github.com/mateusarcedev/motion-studio/blob/main/docs/INSTALLATION.md).

@@ -1,146 +1,107 @@
-# Guia de Instalação — MOTION Studio
+# Instalar o Motion Studio
+
+O comando principal instala o CLI, o Core e as Skills oficiais no projeto atual:
 
 ```bash
-npx @technomanceer/motion-studio init
+npx @technomanceer/motion-studio@beta init --with-package-json
 ```
 
-Esse é o fluxo oficial. Você não precisa conhecer os pacotes internos (`@technomanceer/motion-core`, `-cli`, `-studio-skills`).
+Esse comando será publicado quando o mantenedor liberar a versão `1.0.0-beta.1`; no momento, a beta está preparada mas ainda não publicada. Se o seu projeto já tem `package.json`, use `npx @technomanceer/motion-studio@beta init` sem `--with-package-json`.
 
-> O nome npm `motion-studio` (sem escopo) pertence a outro projeto (biblioteca Motion). O instalador público é `@technomanceer/motion-studio`; o executável instalado se chama `motion-studio`.
+## Preparar o computador uma vez
 
----
+1. Instale [Node.js 20 ou superior](https://nodejs.org/) e abra um terminal novo.
+2. Instale os componentes de vídeo do seu sistema:
 
-## 1. Requisitos
+   **Ubuntu/Debian**
 
-| Requisito | Mínimo | Obrigatório | Função |
-|---|---|---|---|
-| **Node.js** | 20+ (validado em 20, 22 e 24; Node 18 não é suportado: o Playwright exige ≥ 20) | Sim | Runtime |
-| **Python 3** | 3.9 | Sim | Manifestos SHA-256, contact sheets |
-| **FFmpeg** | 6.0 | Sim | Montagem de vídeo CFR 30fps |
-| **Chromium** | via Playwright | Sim | Captura de frames/stills (`npx playwright install chromium`) |
-| Three.js, Blender, Chatterbox, Edge-TTS, Sharp | — | Não | Recursos opcionais; **nunca** instalados automaticamente |
+   ```bash
+   sudo apt update && sudo apt install -y python3 ffmpeg
+   ```
 
-## 2. O que o `init` faz
+   **macOS com Homebrew**
 
-1. Verifica o catálogo de Skills (sha256 de cada `SKILL.md` contra `public-skills.json`). Falha explicitamente se faltar alguma Skill.
-2. Detecta o gerenciador de pacotes (`packageManager` do package.json → lockfile → npm).
-3. Instala **CLI, Core e Skills** como `devDependencies` exatas, sem scripts de terceiros (`--ignore-scripts`), nunca globalmente.
-4. Copia as Skills públicas do pacote resolvido para `.agents/skills/` e, para Claude Code, cria links relativos em `.claude/skills/` (17 no catálogo deste checkout; o npm 1.1.1 ainda contém 14).
-5. Cria `motion.config.json` e `motion/` (brand, projects, out, gallery).
-6. Grava `.motion/install.json` (versões, hashes, status) e verifica a integridade.
-7. Roda o diagnóstico dos motores e imprime o relatório.
+   ```bash
+   brew install python ffmpeg
+   ```
 
-As outras Skills do repositório de desenvolvimento **não** são redistribuíveis e não estão no pacote npm. Integrações externas (ex.: `aula-interativa`) continuam opcionais e são instaladas manualmente, respeitando a licença de cada uma (`npx motion list`).
+   **Windows:** a execução nativa não foi homologada. Use WSL 2 com Ubuntu e siga os comandos de Linux.
 
-O catálogo deste checkout contém 17 Skills públicas. A M4/M5 não publica uma versão npm nova; enquanto o registro ainda servir a versão 1.1.1 anterior, instale as Skills diretamente a partir do clone:
+3. Abra o terminal na pasta do seu projeto e execute o comando `init` acima.
+4. Confira o computador:
+
+   ```bash
+   npx motion doctor
+   ```
+
+Se o diagnóstico indicar Chromium ausente, no projeto rode:
 
 ```bash
-git clone https://github.com/mateusarcedev/motion-studio.git
-cd /CAMINHO/DO/PROJETO-CONSUMIDOR
-node --input-type=module -e 'import { installSkills } from "/CAMINHO/motion-studio/packages/motion-skills/index.js"; await installSkills({ targetDir: process.cwd(), profile: "integration", agents: ["agents", "claude"] });'
+npx --no-install playwright-core install chromium
 ```
 
-Substitua os dois caminhos. O perfil `integration` instala as Skills públicas relevantes no projeto consumidor; não instala nem conecta o Doop MCP. Para executar o Motion MCP pelo clone, instale suas dependências com `npm ci` no checkout e configure o comando descrito em [MCP.md](MCP.md).
+Em Linux com bibliotecas do sistema ausentes, use o comando informado pelo diagnóstico, normalmente:
 
-Na M6, os quatro tarballs do checkout foram instalados em um diretório temporário limpo. `motion-studio init --profile=integration` copiou seis Skills e conferiu os hashes públicos; `motion doctor`, CLI, MCP stdio, render real, paridade CLI×MCP e rejeição de traversal passaram. Os pacotes continuam na versão `1.1.1`; esse teste local não publicou nem atualizou o registro npm. O relatório inclui os tamanhos individuais e o script reproduzível [`scripts/m6_distribution_smoke.mjs`](../scripts/m6_distribution_smoke.mjs).
+```bash
+npx --no-install playwright-core install --with-deps chromium
+```
 
-### Opções
+O último comando pode pedir senha de administrador para instalar componentes do sistema. O Motion não instala software do sistema sem esse consentimento.
 
-| Flag | Efeito |
+## O que a instalação faz
+
+- Instala versões exatas e alinhadas do CLI, Core e pacote de Skills como dependências do projeto. Não instala o Motion globalmente.
+- Copia as Skills autorizadas pelo catálogo público para `.agents/skills/`; cria também os links de Skill em `.claude/skills/` quando aplicável.
+- Cria `motion.config.json`, `motion/brand/`, `motion/projects/`, `motion/out/` e `.motion/install.json` sem sobrescrever arquivos existentes.
+- Detecta conflitos, preserva conteúdo diferente e registra hashes para conferir Skills e instalação.
+- Não instala nem configura o provedor/agente de IA, não conecta o Doop e não altera configurações globais do usuário.
+
+O perfil padrão instala as 17 Skills públicas incluídas nesta versão. Perfis menores estão disponíveis se quiser escolher menos arquivos:
+
+```bash
+npx @technomanceer/motion-studio@beta init --profile=motion
+npx @technomanceer/motion-studio@beta init --profile=social
+```
+
+## Usar com um agente
+
+Abra a pasta inicializada no Codex CLI, Claude Code ou outro agente com acesso ao terminal. As Skills são encontradas pelo agente automaticamente; não é preciso selecionar uma Skill. Experimente:
+
+> Crie um vídeo vertical de 15 segundos para divulgar minha loja de plantas. Use tons verde-escuros e cobre, inclua o nome Jardim do Norte e termine com “Visite a loja”. Salve o MP4 em `motion/out/jardim-do-norte.mp4` e me mostre o resultado do QA.
+
+O agente pode usar `studio-director` para escolher o fluxo e o CLI instalado localmente para renderizar. O Motion Studio não exige uma API de IA paga; o plano do agente pode ter suas próprias condições.
+
+O servidor MCP é uma opção adicional. A instalação não modifica configurações de MCP de agentes. Para conectá-lo manualmente, veja [MCP.md](MCP.md). O cliente é que inicia o processo local por `stdio`.
+
+## Agentes e validação
+
+O instalador prepara diretórios de Skills genéricos para agentes compatíveis. A integração com MCP varia por cliente; a instalação de Skills sozinha não significa que o MCP foi conectado.
+
+| Cliente | Estado documentado |
 |---|---|
-| `--brand=<nome>` | Nome da marca (padrão: nome da pasta) |
-| `--agents=claude,codex,gemini,opencode,copilot` | Agentes explícitos (padrão: detecção) |
-| `--profile=<perfil>` | Subconjunto das Skills públicas: `core`, `web`, `motion`, `social`, `3d`, `blender`, `interactive`, `design-to-motion`, `motion-to-design`, `doop-bridge`, `integration` ou `all` (o `all` do checkout contém 17) |
-| `--with-package-json` | Em pasta sem `package.json`, cria um mínimo e instala tudo |
-| `--skip-install` | Não instala dependências; usa os arquivos do pacote em execução |
-| `--force` | Substitui configuração/Skills divergentes, com backup em `.motion/backups` |
-| `--strict` | Exit 3 se algum motor obrigatório faltar (útil em CI) |
-| `--json` | Relatório em JSON |
+| Codex CLI 0.172.0 | Instalação beta e geração via Motion MCP local por `stdio` verificadas; QA de mídia PASS e QA de frames WARN. Ver relatório de release. |
+| Claude Code | Smoke de MCP stdio na M6; produção completa da beta não homologada. |
+| Google Antigravity | Smoke de MCP na M6; produção completa da beta não homologada. |
+| OpenCode | Chamadas MCP reais na M6; encerramento isolado parcial; produção completa da beta não homologada. |
+| Gemini CLI | Não estava instalado para homologação. |
 
-### Projeto sem `package.json`
+Consulte o [relatório de compatibilidade do instalador](reports/INSTALLER_COMPATIBILITY_REPORT.md), a [matriz de compatibilidade](COMPATIBILITY.md) e o [guia MCP](MCP.md).
 
-Estratégia padrão: **modo standalone**. Só `.agents/skills`, `.claude/skills`, `motion.config.json`, `motion/` e `.motion/` são criados; nenhum `package.json` ou `node_modules` aparece. Os comandos continuam disponíveis via `npx @technomanceer/motion-studio <comando>`. Para ter CLI e Core instalados localmente, use `--with-package-json`.
+## Erros comuns
 
-## 3. Agentes suportados
+| Mensagem | O que fazer |
+|---|---|
+| `npx` não encontrado ou Node antigo | Instale Node.js 20 ou superior e abra um terminal novo. |
+| Python 3 ou FFmpeg ausente | Use a instrução Ubuntu/Debian ou macOS acima; depois rode `npx motion doctor`. |
+| Chromium ausente | Rode `npx --no-install playwright-core install chromium` na pasta do projeto. |
+| A Skill não aparece no agente | Confirme que o agente abriu a mesma pasta onde rodou `init`; feche e reabra o projeto. |
+| Conflito em arquivo existente | A instalação preservou o arquivo. Confira o relatório; use `--force` somente se quiser substituir o conteúdo com backup. |
+| A instalação foi interrompida | Rode novamente o mesmo comando `init`; o instalador retoma e confere os arquivos. |
 
-Caminhos confirmados nas documentações oficiais de cada agente:
+## Segurança e privacidade
 
-| Agente | Descoberta de Skills | Onde o `init` instala |
-|---|---|---|
-| Claude Code | `.claude/skills` | links em `.claude/skills` |
-| OpenAI Codex | `.agents/skills` (segue symlinks) | `.agents/skills` |
-| Google Antigravity | `.agents/skills` (testado) | `.agents/skills` |
-| Gemini CLI (não testado) | `.gemini/skills` ou alias `.agents/skills` | `.agents/skills` |
-| OpenCode | `.opencode/skills`, `.claude/skills`, `.agents/skills` | `.agents/skills` |
-| OpenDesign via OpenCode CLI | usa a descoberta `.agents/skills` do OpenCode | `.agents/skills` no projeto; execução indireta parcial testada |
-| GitHub Copilot | `.github/skills`, `.claude/skills`, `.agents/skills` | `.agents/skills` |
-
-Sem agente detectado, o `init` instala o layout universal (`.agents/skills` + `.claude/skills`). Nada é escrito em `AGENTS.md`, `CLAUDE.md` ou configs dos agentes. Veja o que foi testado de fato em [docs/reports/INSTALLER_COMPATIBILITY_REPORT.md](reports/INSTALLER_COMPATIBILITY_REPORT.md).
-
-> Skills com `disable-model-invocation: true` (hoje: `thermo-nuclear-code-quality-review`) são de invocação manual; OpenCode e Antigravity não as expõem ao modelo, por design.
-
-OpenDesign 0.27.2 foi testado com Skills e Motion MCP pelo OpenCode CLI separado. O daemon MCP próprio não completou handshake pelo caminho WSL↔Windows observado, e o painel não encaminhou MCP na execução testada; o vídeo solicitado pelo agente parou em HTTP 429. Isso não comprova descoberta pelo loop nativo. Veja [o diagnóstico](integrations/OPENDESIGN.md), [o relatório do piloto](reports/OPENDESIGN_INTEGRATION_PILOT.md) e a [matriz](COMPATIBILITY.md).
-
-## 4. Segurança e idempotência
-
-- Reexecutar o `init` não altera nada que já esteja correto (`inalteradas 11`).
-- Skill ou config sua com conteúdo diferente é **preservada** e reportada como conflito. `--force` substitui com backup.
-- `motion.config.json` inválido: o instalador aborta sem tocar no arquivo.
-- Instalação interrompida (queda, Ctrl+C): `.motion/install.json` fica `in-progress`; reexecute o `init` para retomar e reparar.
-- Falha de rede: 3 tentativas, depois exit 2 sem criar Skills nem config. Reexecute quando a rede voltar.
-- Recusa rodar dentro do próprio repositório do MOTION, dentro de `node_modules` ou de forma recursiva.
-- Versões: o CLI instala exatamente as versões testadas em conjunto; se você já tem uma mais nova, ela é mantida com aviso.
-
-## 5. Diagnóstico
-
-```bash
-npx motion doctor
-```
-
-Mostra os motores e, se o projeto foi instalado pelo `init`, revalida Skills e links (`.motion/install.json`).
-
-## 6. Solução de problemas
-
-| Sintoma | Causa provável | Ação |
-|---|---|---|
-| `Falha de rede ao instalar` (exit 2) | Registro inacessível | Verifique rede/proxy/registry e rode de novo |
-| `Pacote de Skills indisponível` | Dependência não instalada/corrompida | `npm i -D @technomanceer/motion-studio-skills` e rode de novo |
-| `Integridade falhou para a Skill` | Pacote adulterado/corrompido | Reinstale o pacote de Skills |
-| `Conflito: '<skill>' já existe` | Skill sua com o mesmo nome | Renomeie a sua ou use `--force` |
-| `motion.config.json não é um JSON válido` | Arquivo editado com erro | Corrija o JSON; o instalador não o sobrescreve |
-| `Este diretório é o próprio pacote` | Rodou no repo do MOTION | Rode em um projeto consumidor |
-| Doctor: FFmpeg/Chromium FAIL | Motor ausente | `apt/brew install ffmpeg`; `npx playwright install chromium` |
-| Doctor: `MOTION_BROWSER_VERSION_MISMATCH` | Há Chromium, mas de outra revisão que a do Playwright instalado (acontece quando o projeto resolve um `playwright-core` mais novo) | `npx playwright install chromium` na pasta do projeto |
-| Agente não vê as Skills | Sessão aberta antes da instalação | Reinicie o agente na raiz do projeto |
-
-## MCP local
-
-Para conectar Claude Code, Codex, Gemini CLI, Google Antigravity, OpenCode ou outro cliente compatível, configure o processo local `motion mcp` por `stdio`. O guia [MCP.md](MCP.md) contém configurações, inventário, exemplos e troubleshooting. A M4/M5 não foi publicada no npm; até existir uma versão atualizada, inicie o servidor pelo checkout do código-fonte.
-
-## 7. Atualização
-
-```bash
-npx @technomanceer/motion-studio@latest init
-```
-
-Skills que você não modificou são atualizadas; as modificadas são preservadas como conflito.
-
-## 8. Compatibilidade com o fluxo anterior
-
-`npx @technomanceer/motion-cli init` continua funcionando e usa o mesmo instalador (desde a 1.0.0 também instala as Skills; na rc.4 não instalava).
-
-## 9. Remoção
-
-1. `npm uninstall @technomanceer/motion-cli @technomanceer/motion-core @technomanceer/motion-studio-skills`
-2. `rm -rf motion motion.config.json .motion .agents/skills .claude/skills` (confira antes: remova só o que for do MOTION se você tem outras Skills)
-
-## Dependências Python opcionais
-
-O mapa de batidas da Skill `cinematic-product-director` usa `numpy` (`>=2.0,<3`) e `scipy` (`>=1.13,<2`), e a suíte Python (`npm run test:py`) também utiliza `pillow`:
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install pillow -r packages/motion-skills/skills/cinematic-product-director/scripts/requirements.txt
-```
-
-> Compatibilidade verificada: Python `3.12` (CI Ubuntu 24.04) e Python `3.14.5t` (venv local isolado, `numpy 2.5.5`, `scipy 1.18.1`, `pillow 13.0.0`). Quando `.venv/` existe no repositório, `scripts/ci_python_tests.py` delega automaticamente para o interpretador isolado da `.venv` sem alterar o Python global.
+- As dependências npm são adicionadas localmente e instaladas sem executar scripts de instalação de terceiros.
+- A instalação não envia arquivos do projeto a um serviço externo. Um agente de IA conectado pode processar o conteúdo conforme a política e o plano desse serviço.
+- A configuração do MCP é por `stdio` local. Não abra portas nem encaminhe `stdout` do servidor para logs.
+- A hidratação de assets remotos exige ação explícita e passa por validação de URL, origem, tamanho e licença.
+- Veja as limitações de provedores externos em [MCP.md](MCP.md) e os incidentes de paridade em [DETERMINISM.md](DETERMINISM.md).

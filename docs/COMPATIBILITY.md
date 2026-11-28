@@ -3,6 +3,13 @@
 Fonte única desde a Missão 21.1. Só conta o que foi executado; descoberta de Skills não implica execução.
 O histórico de instalação e descoberta continua em `AGENT_COMPATIBILITY.md`.
 
+## Verificação dos pacotes beta (2026-11-28)
+
+| Cliente/superfície | Estado | Evidência e limites |
+|---|---|---|
+| Codex CLI 0.172.0 + tarballs `1.0.0-beta.1` | **Geração verificada via MCP stdio** | Instalação isolada dos quatro tarballs, `motion init --agents=codex`, 17 Skills verificadas e produção por pedido em linguagem natural. A sessão descobriu 30 ferramentas; `render_frames` criou 450 PNGs 540×960 e `render_video` criou MP4 novo de 765.082 bytes, SHA-256 `2de82b4c4560eb7d01fab06693154e83446740581c00c87dab58cf25cc9de02c`. QA independente `motion qa media`: 15/15 PASS; `motion qa frames`: 3 PASS, 3 WARN (heurísticas de repetição visual). O agente primeiro selecionou `motion_qa_reel`, que falhou porque exige 1080×1920 e −14 LUFS; esse perfil não foi usado como gate para este render de validação. O MCP foi passado por configuração efêmera do comando, sem modificar configuração pessoal; `motion init` não configura MCP automaticamente. Um render via shell dentro do sandbox restrito do Codex encerrou com Node código 13 antes de produzir frames; a execução por Motion MCP stdio funcionou. |
+| CLI instalado fora do sandbox do agente | **Render de composição verificado** | `render_frames` produziu seis frames amostrados da composição real em 540×960, sem erros de página nem warnings de recursos. Não substitui o fluxo completo do agente. |
+
 ## M6 — estado atual da homologação (2026-11-26; Doop concluído no escopo autorizado, OpenDesign parcial)
 
 | Cliente ou superfície | Estado | Evidência e limites |

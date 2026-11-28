@@ -2,6 +2,19 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
+## [1.0.0-beta.1] — preparada para publicação, ainda não publicada
+
+Primeira beta preparada para distribuição pública pela tag npm `beta`; não substitui a tag `latest` (atualmente `1.1.1`). Os quatro pacotes compartilham versão exata e foram preparados para instalação local por um único comando.
+
+- **Experiência de início:** instalador público instala CLI, Core e Skills no projeto; inclui guia para iniciantes, diagnóstico de pré-requisitos e exemplo de prompt em linguagem natural.
+- **Criação:** vídeos verticais e institucionais, motion design, stories, carrosséis, páginas e edição audiovisual; resultados M25 e folhas de contato estão ligados no README.
+- **Agentes:** o pacote instala Skills para diretórios reconhecidos de agentes; o Motion MCP permanece local por `stdio` e requer configuração opcional do cliente. Nenhuma integração de agente não testada é declarada como homologada.
+- **Integração de design:** Design Bridge local e coordenação opcional com o MCP oficial do Doop. O Doop não é requisito para produzir vídeos.
+- **Distribuição:** tarballs dos quatro pacotes, hashes, análise de conteúdo e instalação em consumidor limpo são executados pelo release gate. Nenhum pacote foi publicado por esta preparação.
+- **Limitações:** Node.js 20+, Python 3, FFmpeg e Chromium são requisitos locais; a instalação de componentes do sistema pode requerer ação do usuário. Windows nativo não foi homologado (use WSL 2). Incidentes intermitentes de paridade CLI × MCP e determinismo permanecem abertos, sem causa raiz identificada; QA visual requer revisão humana; limites externos Doop estão documentados.
+
+Procedimento de publicação: primeiro `motion-core` e `motion-studio-skills`, depois `motion-cli`, por fim `motion-studio`, todos com `--access public --tag beta`. O gate é `npm run test:release`; consulte `docs/releases/1.0.0-beta.1.md`. Não publicar sem autorização do mantenedor.
+
 ## [Unreleased] — Missão 21: Smart Reel Editor & Voice Studio (não publicada)
 
 - **`motion edit`**: análise (loudness EBU R128, true peak, VAD, pausas, zumbido), transcrição local, plano de cortes inteligente (pausas, hesitações, repetições × ênfase, recomeços, decisões do operador, zoom cuts, punch-in), timeline `motion.timeline@1`, prévia/render H.264/AAC determinísticos, legendas cinéticas ASS + SRT/JSON, cards HTML→PNG, progresso em JSON. Ver `docs/REEL_EDITOR.md`.
@@ -32,9 +45,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
 - **Core**: `render_static --transparent`; contrato de entrega aceita `.ass`.
 
-## [1.1.1] — candidata de estabilização (não publicada)
+## [1.1.1] — publicada no npm (latest atual)
 
-Correção patch, compatível com a API existente. Os quatro pacotes são preparados juntos em `1.1.1`; a versão publicada `1.1.0` continua como `latest` até autorização explícita.
+Correção patch compatível com a API existente. A verificação do registro npm confirma `1.1.1` como versão e tag `latest` dos quatro pacotes. A tag prerelease `beta` da `1.0.0-beta.1` será independente.
 
 - **Delivery Integrity v1:** contrato por projeto (`delivery.contract.json`), manifesto versionado com SHA-256 integral, metadados de mídia e status por arquivo; pacote ZIP64 validado em disco (inventário, CRC, tamanhos, hashes, caminhos seguros e conteúdos omitidos). Metadados simbólicos e estruturas inválidas falham em JSON estruturado.
 - **CLI:** `motion export` gera e valida a mesma entrega; `motion qa delivery --project <pasta> --zip <arquivo>` reabre e compara o pacote real. Arquivos obrigatórios ausentes causam `FAIL`; opcionais continuam opcionais.
@@ -45,7 +58,7 @@ Correção patch, compatível com a API existente. Os quatro pacotes são prepar
 
 ## [Não lançado] — correções encontradas na homologação pública do 1.1.0
 
-Achados ao produzir a campanha real (`~/testes/motion-showcase`) só com os pacotes npm públicos. **Nenhuma versão nova foi publicada**; candidatas a 1.1.1.
+Achados ao produzir a campanha real (`~/testes/motion-showcase`) só com os pacotes npm públicos. Este registro foi escrito antes da publicação `1.1.1`; a seção seguinte documenta as correções que entraram nessa versão.
 - `motion render static --qa-visual`: a CLI não repassava a flag (o relatório saía sem `visual`); agora repassa também `--require-controller`.
 - Overflow do render estático deixa de acusar `<br>`/`<wbr>` (sem extensão visual própria).
 - `qa_viewports`: `ERR_ABORTED` de `<video preload="metadata">` não é mais contado como recurso com falha.
@@ -54,7 +67,7 @@ Achados ao produzir a campanha real (`~/testes/motion-showcase`) só com os paco
 - Resolver: o conceito principal domina (conceitos secundários valem 60%): "revisão e verificação de qualidade" resolvia para ⭐ em vez de 👁; léxico ganhou `review` (revisão/crítico/auditoria).
 - `motion qa frames --dark-mean=N` para marcas escuras.
 
-## [1.1.0] — publicada no npm (latest)
+## [1.1.0] — publicada no npm (versão anterior)
 
 Primeira versão menor após a 1.0.0: reúne a Missão 20 e a Missão 20.1. **Versão proposta 1.1.0** (SemVer: funcionalidades aditivas; contratos de API preservados; a única mudança de comportamento — render com erro deixa de ser "OK" — corrige um falso positivo e tem saídas explícitas).
 
