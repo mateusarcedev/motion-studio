@@ -2,7 +2,7 @@
 
 Crie vídeos, stories, carrosséis e páginas com um agente de IA, usando instruções em linguagem natural. O Motion Studio instala no seu projeto as ferramentas locais e as Skills que ajudam o agente a planejar, produzir e revisar o material.
 
-**Versão:** `1.0.0-beta.1`.
+**Candidata:** `1.0.0-beta.1`. A publicação desta candidata está pendente; no npm, `latest` ainda aponta para `1.1.1`. Até a atualização do registro, o comando abaixo instala a versão atualmente publicada.
 
 ## Veja exemplos
 

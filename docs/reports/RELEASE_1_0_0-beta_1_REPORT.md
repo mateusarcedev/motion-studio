@@ -85,3 +85,11 @@ d4aa67f1335520ce18dcc7a8ad728c76c15308c12d26f413e3a0c47dcd3f410e  technomanceer-
 ```
 
 O novo fluxo cria um `package.json` mínimo apenas quando não existe e instala CLI/Core/Skills no projeto. O teste de instalação público em pasta vazia e em projeto existente será registrado após a publicação e validação direta pelo npm.
+
+## Tentativa de publicação e estado público — 2026-11-29
+
+- Os quatro tarballs tiveram seus SHA-256 conferidos antes do envio. A tentativa de publicar `motion-core` com `--tag latest` foi recusada pelo npm com `EOTP` antes da publicação; nenhum dos quatro pacotes foi publicado nesta tentativa.
+- A sessão está autenticada, mas o npm exige OTP para escritas. O OTP não foi fornecido; a publicação foi interrompida sem tentar outro fluxo de autenticação.
+- Consulta de leitura após a tentativa confirmou que todos os dist-tags públicos permaneceram inalterados: `latest: 1.1.1` nos quatro pacotes; `next: 1.0.0-rc.4` em Core, Skills e CLI.
+- Portanto, a instalação pública direta de `1.0.0-beta.1` em pasta vazia e em projeto existente **não foi executada**. O comando oficial permanece `npx @technomanceer/motion-studio init`; até a publicação, ele resolve a versão `latest` já existente.
+- O CI do commit `042e7cfc903f420fdbe1cb753d10b4b92d65ab4b` passou em Node 22 e 24, testes Python, Skills/catálogo e determinismo. Node 20 falhou no teste de paridade CLI × MCP já historicamente aberto: vídeo e áudio decodificados tiveram hashes iguais, mas o hash do contêiner divergiu. O critério exato foi preservado; esta ocorrência não foi investigada nem considerada resolvida.

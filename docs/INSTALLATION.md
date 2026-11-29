@@ -6,7 +6,7 @@ O comando principal instala o CLI, o Core e as Skills oficiais no projeto atual:
 npx @technomanceer/motion-studio init
 ```
 
-Esse comando funciona em uma pasta vazia ou em um projeto existente. Em uma pasta vazia, cria um `package.json` mínimo. Em um projeto existente, preserva as configurações atuais e adiciona as dependências exatas do Motion Studio.
+Esse comando funciona em uma pasta vazia ou em um projeto existente. Em uma pasta vazia, cria um `package.json` mínimo. Em um projeto existente, preserva as configurações atuais e adiciona as dependências exatas do Motion Studio. A candidata `1.0.0-beta.1` ainda aguarda publicação; até lá, o npm resolve a versão atualmente marcada como `latest` (`1.1.1`).
 
 ## Preparar o computador uma vez
 

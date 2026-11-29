@@ -2,9 +2,9 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
-## [1.0.0-beta.1] — candidata beta
+## [1.0.0-beta.1] — candidata beta, publicação pendente
 
-Primeira beta preparada para distribuição pública pela dist-tag npm `latest`. Os quatro pacotes compartilham versão exata e são instalados pelo comando oficial `npx @technomanceer/motion-studio init`.
+Primeira beta preparada para distribuição pública pela dist-tag npm `latest`. Os quatro pacotes compartilham versão exata e serão instalados pelo comando oficial `npx @technomanceer/motion-studio init`. A candidata ainda não está publicada; o registro continua com `latest` na versão `1.1.1`.
 
 - **Experiência de início:** instalador público instala CLI, Core e Skills no projeto; inclui guia para iniciantes, diagnóstico de pré-requisitos e exemplo de prompt em linguagem natural.
 - **Criação:** vídeos verticais e institucionais, motion design, stories, carrosséis, páginas e edição audiovisual; resultados M25 e folhas de contato estão ligados no README.

@@ -2,6 +2,8 @@
 
 Aprenda a instalar o MOTION Studio e produzir seu primeiro vídeo determinístico e landing page em menos de 5 minutos.
 
+O comando mostrado é o comando oficial. A candidata `1.0.0-beta.1` ainda não está publicada; no npm, `latest` continua em `1.1.1` até concluir a publicação.
+
 ---
 
 ## Passo 1: Inicialize seu Projeto
