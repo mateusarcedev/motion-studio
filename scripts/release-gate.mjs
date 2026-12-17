@@ -64,7 +64,7 @@ function await_size(p) { return Number(spawnSync("stat", ["-c", "%s", p], { enco
 if (args["skip-tests"]) step("R2", "Suíte de testes", "NOT_TESTED", "--skip-tests");
 else {
   const r = sh("node", ["--test", ...(await readdir(path.join(root, "tests"))).filter((f) => f.endsWith(".test.mjs")).map((f) => `tests/${f}`)]);
-  const get = (k) => r.stdout.match(new RegExp(`ℹ ${k} (\\d+)`))?.[1];
+  const get = (k) => r.stdout.match(new RegExp(`(?:ℹ|#) ${k} (\\d+)`))?.[1];
   step("R2", "Suíte de testes completa", r.status === 0 && get("fail") === "0" ? "PASS" : "FAIL", `tests ${get("tests")}, pass ${get("pass")}, fail ${get("fail")}, skipped ${get("skipped")}`);
 }
 { const r = sh("node", ["scripts/verify-public-skills.mjs"]); step("R3", "Skills públicas: manifesto, licenças e hashes", r.status === 0 ? "PASS" : "FAIL", r.stdout.trim().split("\n").pop()); }
