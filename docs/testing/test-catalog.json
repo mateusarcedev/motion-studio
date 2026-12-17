@@ -3897,6 +3897,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -4061,6 +4062,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -4368,6 +4370,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -4530,6 +4533,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -4826,6 +4830,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -4989,6 +4994,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -5151,6 +5157,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -5315,6 +5322,7 @@
         "npm:@modelcontextprotocol/client",
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -5705,6 +5713,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -6016,6 +6025,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -6179,6 +6189,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -6344,6 +6355,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -6512,6 +6524,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
@@ -7230,6 +7243,7 @@
       "externalDependencies": [
         "npm:@technomanceer/motion-core",
         "npm:@technomanceer/motion-studio-skills",
+        "npm:cross-spawn",
         "npm:css-tree",
         "npm:playwright-core",
         "npm:sharp",
