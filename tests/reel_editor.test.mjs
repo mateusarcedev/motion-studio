@@ -371,13 +371,14 @@ describe("CLI e MCP (agnósticos de agente)", () => {
   });
   test("MCP via stdio: processo `motion mcp` responde ao handshake", async () => {
     const child = spawn("node", [CLI, "mcp"], { cwd: root, stdio: ["pipe", "pipe", "pipe"] });
-    const lines = [];
-    child.stdout.on("data", (d) => lines.push(...d.toString().split("\n").filter(Boolean)));
+    // um pedaço do pipe pode cortar uma mensagem ao meio: só separa as linhas no fim
+    let stdout = "";
+    child.stdout.setEncoding("utf8").on("data", (d) => { stdout += d; });
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: {} }) + "\n");
     child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list" }) + "\n");
     child.stdin.end();
     await new Promise((res) => child.on("close", res));
-    const msgs = lines.map((l) => JSON.parse(l));
+    const msgs = stdout.split("\n").filter(Boolean).map((l) => JSON.parse(l));
     assert.equal(msgs.find((m) => m.id === 1).result.protocolVersion, "2025-06-18");
     assert.ok(msgs.find((m) => m.id === 2).result.tools.length >= 10);
   });
