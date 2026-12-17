@@ -1,8 +1,6 @@
-# Motion Studio — beta
+# Motion Studio
 
 Crie vídeos, stories, carrosséis e páginas com um agente de IA, usando instruções em linguagem natural. O Motion Studio instala no seu projeto as ferramentas locais e as Skills que ajudam o agente a planejar, produzir e revisar o material.
-
-**Candidata:** `1.0.0-beta.1`. A publicação desta candidata está pendente; no npm, `latest` ainda aponta para `1.1.1`. Até a atualização do registro, o comando abaixo instala a versão atualmente publicada.
 
 ## Veja exemplos
 
@@ -74,12 +72,12 @@ O motor Motion roda localmente. O uso de um agente de IA é separado e pode depe
 
 ## Agentes
 
-Os testes históricos do MCP estão descritos na [matriz de compatibilidade](docs/COMPATIBILITY.md) e no [relatório de instalação](docs/reports/INSTALLER_COMPATIBILITY_REPORT.md). A homologação de Skills ou de MCP não significa que toda versão do cliente foi testada com esta beta.
+Os testes históricos do MCP estão descritos na [matriz de compatibilidade](docs/COMPATIBILITY.md) e no [relatório de instalação](docs/reports/INSTALLER_COMPATIBILITY_REPORT.md). A homologação de Skills ou de MCP não significa que toda versão do cliente foi testada com a versão atual.
 
-- **Codex CLI 0.172.0:** a instalação beta e a geração de um MP4 novo usando as Skills e o Motion MCP local por `stdio` foram verificadas. A QA de mídia passou; a QA heurística dos frames avisou sobre repetição visual. Detalhes e a configuração isolada usada no teste estão no relatório de release.
-- **Claude Code:** cliente MCP stdio testado na M6; produção de ponta a ponta com a beta não homologada.
-- **Google Antigravity:** smoke test MCP na M6; produção de ponta a ponta com a beta não homologada.
-- **OpenCode:** chamadas MCP reais testadas; encerramento isolado ficou parcial. Produção de ponta a ponta com a beta não homologada.
+- **Codex CLI 0.172.0:** na `1.0.0-beta.1`, a instalação e a geração de um MP4 novo usando as Skills e o Motion MCP local por `stdio` foram verificadas. A QA de mídia passou; a QA heurística dos frames avisou sobre repetição visual. Detalhes e a configuração isolada usada no teste estão no relatório de release.
+- **Claude Code:** cliente MCP stdio testado na M6; produção de ponta a ponta não homologada.
+- **Google Antigravity:** smoke test MCP na M6; produção de ponta a ponta não homologada.
+- **OpenCode:** chamadas MCP reais testadas; encerramento isolado ficou parcial. Produção de ponta a ponta não homologada.
 - **Gemini CLI:** não homologado neste ambiente.
 
 O MCP local é opcional para o fluxo básico pela CLI. Para configurá-lo, veja [MCP e clientes compatíveis](docs/MCP.md). O Doop é opcional e não é necessário para criar vídeos.
@@ -94,7 +92,7 @@ O MCP local é opcional para o fluxo básico pela CLI. Para configurá-lo, veja 
 
 ## Limitações conhecidas
 
-- Esta é uma versão beta. A divergência intermitente de paridade entre CLI e MCP e a divergência de determinismo observada no CI permanecem abertas, documentadas e sem causa raiz identificada. Um CI verde isolado não as resolve.
+- A divergência intermitente de paridade entre CLI e MCP e a divergência de determinismo observada no CI permanecem abertas, documentadas e sem causa raiz identificada. Um CI verde isolado não as resolve.
 - QA técnica não substitui a revisão visual humana. Na campanha Herbário de Névoa, o QA de mídia passou, mas algumas heurísticas de repetição visual emitiram `WARN`.
 - O Doop é opcional e possui limitações de tokens globais, biblioteca/expansão de componentes, upload de fontes e CAS atômico. A integração não promete vídeo editável como timeline nativa.
 - Node.js, Python 3, FFmpeg e Chromium precisam estar disponíveis localmente. A configuração de componentes de sistema pode pedir senha de administrador.
@@ -105,6 +103,6 @@ O MCP local é opcional para o fluxo básico pela CLI. Para configurá-lo, veja 
 - [Guia de produção](docs/PRODUCTION_GUIDE.md)
 - [Instalação e solução de problemas](docs/INSTALLATION.md)
 - [Configuração do MCP](docs/MCP.md)
-- [Notas da versão beta](docs/releases/1.0.0-beta.1.md)
+- [Notas da versão 1.2.0](docs/releases/1.2.0.md)
 - [Licenças de código, Skills e assets](creative-core/THIRD_PARTY.md)
 - [Changelog](CHANGELOG.md)

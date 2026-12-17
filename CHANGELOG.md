@@ -2,27 +2,15 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
-## [Unreleased] — correção do instalador no Windows (não publicada)
+## [1.2.0] — publicação pendente
+
+Versão oficial dos quatro pacotes, com versão exata compartilhada. Reúne o que saiu na `1.0.0-beta.1`, o Smart Reel Editor & Voice Studio e a correção abaixo. Ver `docs/releases/1.2.0.md`.
+
+### Corrigido
 
 - **`motion init` no Windows**: o instalador informava que o `npm` não estava no PATH mesmo instalado, porque `npm`, `pnpm` e `yarn` são arquivos `.cmd`. A verificação, a instalação de dependências e a detecção de agentes passam a usar `cross-spawn`.
 
-## [1.0.0-beta.1] — candidata beta, publicação pendente
-
-Primeira beta preparada para distribuição pública pela dist-tag npm `latest`. Os quatro pacotes compartilham versão exata e serão instalados pelo comando oficial `npx @technomanceer/motion-studio init`. A candidata ainda não está publicada; o registro continua com `latest` na versão `1.1.1`.
-
-- **Experiência de início:** instalador público instala CLI, Core e Skills no projeto; inclui guia para iniciantes, diagnóstico de pré-requisitos e exemplo de prompt em linguagem natural.
-- **Criação:** vídeos verticais e institucionais, motion design, stories, carrosséis, páginas e edição audiovisual; resultados M25 e folhas de contato estão ligados no README.
-- **Agentes:** o pacote instala Skills para diretórios reconhecidos de agentes; o Motion MCP permanece local por `stdio` e requer configuração opcional do cliente. Nenhuma integração de agente não testada é declarada como homologada.
-- **Integração de design:** Design Bridge local e coordenação opcional com o MCP oficial do Doop. O Doop não é requisito para produzir vídeos.
-- **Distribuição:** tarballs dos quatro pacotes, hashes, análise de conteúdo e instalação em consumidor limpo são verificados pelo release gate. A publicação e a validação direta pelo npm são registradas no relatório de release.
-- **Limitações:** Node.js 20+, Python 3, FFmpeg e Chromium são requisitos locais; a instalação de componentes do sistema pode requerer ação do usuário. Windows nativo não foi homologado (use WSL 2). Incidentes intermitentes de paridade CLI × MCP e determinismo permanecem abertos, sem causa raiz identificada; QA visual requer revisão humana; limites externos Doop estão documentados.
-
-Procedimento de publicação: primeiro `motion-core` e `motion-studio-skills`, depois `motion-cli`, por fim `motion-studio`, todos com `--access public --tag latest`. O gate é `npm run test:release`; consulte `docs/releases/1.0.0-beta.1.md`.
-
-### Alterado
-- O comando oficial de instalação é `npx @technomanceer/motion-studio init`; o instalador cria `package.json` somente quando necessário, instala os pacotes locais e configura as Skills sem sobrescrever arquivos do projeto.
-
-## [Unreleased] — Missão 21: Smart Reel Editor & Voice Studio (não publicada)
+### Missão 21: Smart Reel Editor & Voice Studio
 
 - **`motion edit`**: análise (loudness EBU R128, true peak, VAD, pausas, zumbido), transcrição local, plano de cortes inteligente (pausas, hesitações, repetições × ênfase, recomeços, decisões do operador, zoom cuts, punch-in), timeline `motion.timeline@1`, prévia/render H.264/AAC determinísticos, legendas cinéticas ASS + SRT/JSON, cards HTML→PNG, progresso em JSON. Ver `docs/REEL_EDITOR.md`.
 - **Speech-to-Text agnóstico**: provedores (`faster-whisper` local em venv isolado; `srt-import`; `whisper-cpp`/`openai`/`gemini` declarados), `motion.transcript@1` com palavras, idioma, confiança, silêncios, revisão do modelo e correções com proveniência; `motion stt doctor|providers|setup`. Ver `docs/SPEECH_TO_TEXT.md`.
@@ -51,6 +39,22 @@ Procedimento de publicação: primeiro `motion-core` e `motion-studio-skills`, d
 - **CI**: numpy e scipy; testes Python recusam pulos.
 
 - **Core**: `render_static --transparent`; contrato de entrega aceita `.ass`.
+
+## [1.0.0-beta.1] — publicada no npm
+
+Primeira beta preparada para distribuição pública pela dist-tag npm `latest`. Os quatro pacotes compartilham versão exata e serão instalados pelo comando oficial `npx @technomanceer/motion-studio init`.
+
+- **Experiência de início:** instalador público instala CLI, Core e Skills no projeto; inclui guia para iniciantes, diagnóstico de pré-requisitos e exemplo de prompt em linguagem natural.
+- **Criação:** vídeos verticais e institucionais, motion design, stories, carrosséis, páginas e edição audiovisual; resultados M25 e folhas de contato estão ligados no README.
+- **Agentes:** o pacote instala Skills para diretórios reconhecidos de agentes; o Motion MCP permanece local por `stdio` e requer configuração opcional do cliente. Nenhuma integração de agente não testada é declarada como homologada.
+- **Integração de design:** Design Bridge local e coordenação opcional com o MCP oficial do Doop. O Doop não é requisito para produzir vídeos.
+- **Distribuição:** tarballs dos quatro pacotes, hashes, análise de conteúdo e instalação em consumidor limpo são verificados pelo release gate. A publicação e a validação direta pelo npm são registradas no relatório de release.
+- **Limitações:** Node.js 20+, Python 3, FFmpeg e Chromium são requisitos locais; a instalação de componentes do sistema pode requerer ação do usuário. Windows nativo não foi homologado (use WSL 2). Incidentes intermitentes de paridade CLI × MCP e determinismo permanecem abertos, sem causa raiz identificada; QA visual requer revisão humana; limites externos Doop estão documentados.
+
+Procedimento de publicação: primeiro `motion-core` e `motion-studio-skills`, depois `motion-cli`, por fim `motion-studio`, todos com `--access public --tag latest`. O gate é `npm run test:release`; consulte `docs/releases/1.0.0-beta.1.md`.
+
+### Alterado
+- O comando oficial de instalação é `npx @technomanceer/motion-studio init`; o instalador cria `package.json` somente quando necessário, instala os pacotes locais e configura as Skills sem sobrescrever arquivos do projeto.
 
 ## [1.1.1] — publicada no npm (latest atual)
 

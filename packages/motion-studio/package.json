@@ -1,6 +1,6 @@
 {
   "name": "@technomanceer/motion-studio",
-  "version": "1.0.0-beta.1",
+  "version": "1.2.0",
   "description": "Instalador público do MOTION Studio: instala CLI, Core e as Skills oficiais no projeto para uso com agentes.",
   "type": "module",
   "bin": {
@@ -12,7 +12,7 @@
     "README.md"
   ],
   "dependencies": {
-    "@technomanceer/motion-cli": "1.0.0-beta.1"
+    "@technomanceer/motion-cli": "1.2.0"
   },
   "engines": {
     "node": ">=20"

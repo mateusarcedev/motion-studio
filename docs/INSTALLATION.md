@@ -6,7 +6,7 @@ O comando principal instala o CLI, o Core e as Skills oficiais no projeto atual:
 npx @technomanceer/motion-studio init
 ```
 
-Esse comando funciona em uma pasta vazia ou em um projeto existente. Em uma pasta vazia, cria um `package.json` mínimo. Em um projeto existente, preserva as configurações atuais e adiciona as dependências exatas do Motion Studio. A candidata `1.0.0-beta.1` ainda aguarda publicação; até lá, o npm resolve a versão atualmente marcada como `latest` (`1.1.1`).
+Esse comando funciona em uma pasta vazia ou em um projeto existente. Em uma pasta vazia, cria um `package.json` mínimo. Em um projeto existente, preserva as configurações atuais e adiciona as dependências exatas do Motion Studio.
 
 ## Preparar o computador uma vez
 
@@ -74,10 +74,10 @@ O instalador prepara diretórios de Skills genéricos para agentes compatíveis.
 
 | Cliente | Estado documentado |
 |---|---|
-| Codex CLI 0.172.0 | Instalação beta e geração via Motion MCP local por `stdio` verificadas; QA de mídia PASS e QA de frames WARN. Ver relatório de release. |
-| Claude Code | Smoke de MCP stdio na M6; produção completa da beta não homologada. |
-| Google Antigravity | Smoke de MCP na M6; produção completa da beta não homologada. |
-| OpenCode | Chamadas MCP reais na M6; encerramento isolado parcial; produção completa da beta não homologada. |
+| Codex CLI 0.172.0 | Na `1.0.0-beta.1`, instalação e geração via Motion MCP local por `stdio` verificadas; QA de mídia PASS e QA de frames WARN. Ver relatório de release. |
+| Claude Code | Smoke de MCP stdio na M6; produção completa não homologada. |
+| Google Antigravity | Smoke de MCP na M6; produção completa não homologada. |
+| OpenCode | Chamadas MCP reais na M6; encerramento isolado parcial; produção completa não homologada. |
 | Gemini CLI | Não estava instalado para homologação. |
 
 Consulte o [relatório de compatibilidade do instalador](reports/INSTALLER_COMPATIBILITY_REPORT.md), a [matriz de compatibilidade](COMPATIBILITY.md) e o [guia MCP](MCP.md).
