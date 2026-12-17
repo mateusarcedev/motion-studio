@@ -66,6 +66,8 @@ else {
   const r = sh("node", ["--test", ...(await readdir(path.join(root, "tests"))).filter((f) => f.endsWith(".test.mjs")).map((f) => `tests/${f}`)]);
   const get = (k) => r.stdout.match(new RegExp(`(?:ℹ|#) ${k} (\\d+)`))?.[1];
   step("R2", "Suíte de testes completa", r.status === 0 && get("fail") === "0" ? "PASS" : "FAIL", `tests ${get("tests")}, pass ${get("pass")}, fail ${get("fail")}, skipped ${get("skipped")}`);
+  // nomeia o que falhou (saída spec ou TAP), senão o gate só mostra a contagem
+  if (r.status !== 0) console.log(r.stdout.split("\n").filter((l) => /^\s*(not ok |✖ )/.test(l)).join("\n"));
 }
 { const r = sh("node", ["scripts/verify-public-skills.mjs"]); step("R3", "Skills públicas: manifesto, licenças e hashes", r.status === 0 ? "PASS" : "FAIL", r.stdout.trim().split("\n").pop()); }
 
