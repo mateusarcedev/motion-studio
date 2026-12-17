@@ -15,6 +15,7 @@
   "dependencies": {
     "@technomanceer/motion-core": "1.0.0-beta.1",
     "@technomanceer/motion-studio-skills": "1.0.0-beta.1",
+    "cross-spawn": "7.0.6",
     "playwright-core": "^1.64.1"
   },
   "keywords": [

@@ -6,7 +6,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runBootstrap, readManifest, verifyInstall } from "../packages/motion-cli/lib/bootstrap/index.mjs";
-import { detectPackageManager, planDependencies } from "../packages/motion-cli/lib/bootstrap/packages.mjs";
+import { checkPackageManagerBinary, detectPackageManager, planDependencies } from "../packages/motion-cli/lib/bootstrap/packages.mjs";
 import { compareVersions, exists, treeHash } from "../packages/motion-cli/lib/bootstrap/util.mjs";
 import * as skillsMod from "../packages/motion-skills/index.js";
 
@@ -372,4 +372,10 @@ test("--no-skills: config and manifest only; conflicts with --skills-dir", async
     const b = await quiet(() => runBootstrap({ ...base, cwd: dir, "no-skills": true, "skills-dir": "x" }));
     assert.equal(b.error.code, "BAD_SKILLS_DIR");
   } finally { await rm(dir, { recursive: true, force: true }); }
+});
+
+// No Windows o npm é um npm.cmd, que node:child_process não executa sem shell.
+test("package manager binary check: finds npm, rejects a missing one", () => {
+  assert.doesNotThrow(() => checkPackageManagerBinary("npm"));
+  assert.throws(() => checkPackageManagerBinary("motion-pm-inexistente"), { code: "PM_MISSING" });
 });

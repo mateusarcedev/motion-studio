@@ -2,6 +2,10 @@
 
 Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 
+## [Unreleased] — correção do instalador no Windows (não publicada)
+
+- **`motion init` no Windows**: o instalador informava que o `npm` não estava no PATH mesmo instalado, porque `npm`, `pnpm` e `yarn` são arquivos `.cmd`. A verificação, a instalação de dependências e a detecção de agentes passam a usar `cross-spawn`.
+
 ## [1.0.0-beta.1] — candidata beta, publicação pendente
 
 Primeira beta preparada para distribuição pública pela dist-tag npm `latest`. Os quatro pacotes compartilham versão exata e serão instalados pelo comando oficial `npx @technomanceer/motion-studio init`. A candidata ainda não está publicada; o registro continua com `latest` na versão `1.1.1`.

@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import spawn from "cross-spawn";
 import path from "node:path";
 import { BootstrapError, exists } from "./util.mjs";
 
@@ -20,7 +20,7 @@ export const AGENTS = {
 };
 
 function onPath(bin) {
-  const r = spawnSync(bin, ["--version"], { stdio: "ignore", timeout: 5000 });
+  const r = spawn.sync(bin, ["--version"], { stdio: "ignore", timeout: 5000 });
   return !r.error;
 }
 

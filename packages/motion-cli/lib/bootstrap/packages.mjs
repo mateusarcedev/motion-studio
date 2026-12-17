@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import spawn from "cross-spawn";
 import path from "node:path";
 import { BootstrapError, compareVersions, exists, readJson } from "./util.mjs";
 
@@ -79,7 +79,7 @@ function addArgs(pm, specs) {
 }
 
 export function checkPackageManagerBinary(pm) {
-  const r = spawnSync(pm, ["--version"], { encoding: "utf8" });
+  const r = spawn.sync(pm, ["--version"], { encoding: "utf8" });
   if (r.error || r.status !== 0) {
     throw new BootstrapError("PM_MISSING", `Gerenciador de pacotes '${pm}' detectado no projeto, mas não encontrado no PATH.`, `Instale '${pm}' (ou ative via corepack) e execute novamente.`);
   }
@@ -95,7 +95,7 @@ export function installDependencies({ cwd, pm, names, expected, overrides = {}, 
   let last = "";
   for (let i = 1; i <= attempts; i++) {
     log(`  ${pm} ${addArgs(pm, specs).slice(0, 2).join(" ")} ${names.join(" ")} (tentativa ${i}/${attempts})`);
-    const r = spawnSync(pm, addArgs(pm, specs), { cwd, env, encoding: "utf8", timeout: 5 * 60_000 });
+    const r = spawn.sync(pm, addArgs(pm, specs), { cwd, env, encoding: "utf8", timeout: 5 * 60_000 });
     if (!r.error && r.status === 0) return;
     last = `${r.stderr || ""}${r.stdout || ""}${r.error ? String(r.error) : ""}`;
     const tail = last.trim().split("\n").slice(-8).join("\n");
